@@ -58,6 +58,18 @@ article a{color:#1F7A4D;font-weight:600}article a.act{display:inline-block;backg
 .box{background:#fff;border:1px dashed #1F7A4D;border-radius:12px;padding:14px 16px;margin:0 0 14px}footer p{margin:10px 0 0}.small{font-size:13px;color:#bcd3c4}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.links a{border:1px solid #4FA87A;border-radius:22px;padding:9px 16px;text-decoration:none}
 #wa{background:#1F7A4D;width:100%;max-width:320px}
+/* compact blocks, sized like the small tiles on doctor apps */
+.chips{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(min-width:600px){.chips{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.chips button{border-radius:12px;padding:6px 3px 7px;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-wrap:anywhere}
+.chips img{width:100%;max-width:64px;height:58px;object-fit:contain;margin:0 auto 4px;border-radius:8px}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tiles button{text-align:center;border-radius:12px;padding:6px 3px 7px;font-size:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.tiles img{max-width:64px;height:52px;object-fit:contain;margin:0 auto 4px}
+.tiles b{font-size:12px;line-height:1.25}
+.need{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.need button{border-radius:12px;padding:10px 3px;font-size:12px}
+h2{font-size:17px;margin:22px 0 10px}
 :focus-visible{outline:3px solid #4FA87A;outline-offset:2px}
 </style>
 </head>
