@@ -70,5 +70,6 @@ const show=()=>{en.hidden=l!=="en";ur.hidden=l!=="ur";lang.textContent=l==="en"?
 const en=document.getElementById("en"),ur=document.getElementById("ur"),lang=document.getElementById("lang");
 lang.onclick=()=>{l=l==="en"?"ur":"en";try{localStorage.setItem("lang",l)}catch(e){}show()};show();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9579906dc7e84dfcbd8f0b6e41d1e363"}'></script>
 </body>
 </html>
