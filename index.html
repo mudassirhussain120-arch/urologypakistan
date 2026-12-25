@@ -125,7 +125,7 @@ function near1(a,b){ // one letter wrong, missing, extra or swapped
  return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
 }
 // saved searches: the words only, never who typed them. Empty address = nothing is sent.
-const LOG_URL="";
+const LOG_URL="https://script.google.com/macros/s/AKfycbwIpQoEBNiU3qS_JTZIbpU-VmgsJ4aNqcI8aqeR2-DIO4fFjdACr4EzbP0cphZSB0MD/exec";
 const sent=new Set();let logTimer;
 const clean=s=>s.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim().slice(0,80);
 function log(box,typed,found,tapped){
