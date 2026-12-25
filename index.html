@@ -78,6 +78,7 @@ h2{font-size:17px;margin:22px 0 10px}
 .btcl{display:flex;width:max-content;max-width:100%;margin:8px auto;align-items:center;gap:8px}.btcl img{width:40px;height:auto;background:#fff;padding:5px 6px;border-radius:8px}
 .by{display:block;font-size:12px;font-weight:400;line-height:1.3;margin-top:2px;opacity:.9}
 </style>
+<link rel="stylesheet" href="/hospitals/hospitals.css">
 </head>
 <body>
 
@@ -97,6 +98,18 @@ h2{font-size:17px;margin:22px 0 10px}
 <form id="near" role="search"><input id="city" type="search" autocomplete="off"><button id="go"></button></form>
 <p class="note" id="cnote"></p>
 <div id="nearres" aria-live="polite"></div>
+<div id="hosp" hidden>
+<select id="hcity" aria-label="City"></select>
+<div id="hbox" hidden>
+<input id="hq" type="search" autocomplete="off">
+<div id="hsug" hidden></div>
+<p class="note" id="hcount" hidden aria-live="polite"></p>
+<p class="note" id="hnone" hidden aria-live="polite" data-ur="Kuch nahi mila. Neeche tamam hospitals hain.">No match. All hospitals are shown below.</p>
+<div id="hlist"></div>
+<p class="note" data-ur="Fehrist mein hone ka matlab partnership ya sifarish nahi. Phone kar ke tasdeeq karein.">Listing does not mean partnership or endorsement. Please call to confirm.</p>
+</div>
+<p class="note" id="hsoon" hidden aria-live="polite"></p>
+</div>
 <h2 id="cih"></h2><div class="cities" id="cities"></div>
 <div class="sub"><h2 id="subh"></h2><p id="subp"></p><button type="button" id="subb"></button><p id="subn" aria-live="polite"></p></div>
 <div class="urgent" id="urgent"></div>
@@ -193,16 +206,47 @@ function draw(){
  for(const id of ["wa","subb"]){const m=document.createElement("span");m.className="by";m.textContent=t.by;$(id).append(m)}
  $("nh").textContent=t.nh;$("city").placeholder=t.cph;$("city").setAttribute("aria-label",t.cph);$("go").textContent=t.go;
  $("need").replaceChildren(...t.need.map((name,i)=>{const b=document.createElement("button");b.type="button";b.textContent=name;
-  b.setAttribute("aria-pressed",need===i);b.onclick=()=>{if(i===1){location.href="hospitals/karachi.html";return}need=i;asked=false;draw();};return b;}));
+  b.setAttribute("aria-pressed",need===i);b.onclick=()=>{need=i;asked=false;draw();};return b;}));
  near();route();
 }
 function near(){
  const t=T[l],box=$("nearres"),med=need===2;
- $("near").hidden=med;box.replaceChildren();
+ const hos=need===1;
+ $("near").hidden=med||hos;$("cnote").hidden=false;$("hosp").hidden=!hos;box.replaceChildren();
+ if(hos){hospitals();return}
  if(med){const a=document.createElement("a");a.href="https://beyondtheconsultation.com/order-medicines.html";a.target="_blank";a.rel="noopener";a.textContent=t.medlink;
   box.append(t.med+" ",a);}
  else if(asked)box.textContent=t.soon(t.need[need],$("city").value.trim());
 }
+// hospitals: choose the city, then search by area or hospital name
+const HCITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Hyderabad","Quetta"];
+let HS=null,loading=false,hcity="";
+function hospitals(){
+ const sel=$("hcity");
+ sel.replaceChildren(new Option(l==="en"?"Choose your city":"Apna shehar chunein",""),...HCITIES.map(c=>new Option(c,c)));
+ sel.value=hcity;
+ const khi=hcity==="Karachi";
+ $("hbox").hidden=!(khi&&HS);$("hsoon").hidden=!hcity||khi;
+ $("hsoon").textContent=hcity&&!khi?(l==="en"?"We are still adding hospitals in "+hcity+". Please check back soon.":hcity+" ke hospitals ki fehrist abhi ban rahi hai."):"";
+ if(HS)HS.lang(l);
+}
+async function loadHospitals(){
+ if(HS||loading)return;loading=true;
+ try{
+  const page=await(await fetch("hospitals/karachi.html")).text();
+  const cards=new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h");
+  if(!cards.length)throw 0;
+  $("hlist").replaceChildren(...cards);
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+  HS=startHospitals();hospitals();
+ }catch(e){location.href="hospitals/karachi.html"}
+ loading=false;
+}
+$("hcity").onchange=async()=>{
+ hcity=$("hcity").value;hospitals();
+ if(hcity==="Karachi"){await loadHospitals();$("hq").focus()}
+ else if(hcity)log("services",hcity,0);
+};
 $("near").onsubmit=e=>{e.preventDefault();asked=true;near();log(["urologist","services","medicines","nursing"][need],$("city").value,0)};
 $("subb").onclick=()=>window.open("https://wa.me/923092193650?text="+encodeURIComponent(T[l].subm),"_blank","noopener");
 $("q").oninput=()=>{if(cat){cat=null;draw()}else search();logSoon()};

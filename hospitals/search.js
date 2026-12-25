@@ -1,0 +1,69 @@
+// Urology hospital search, shared by the home page and the city pages. The hospital cards live in the city page.
+window.startHospitals=function(){
+const LOG_URL="https://script.google.com/macros/s/AKfycbwIpQoEBNiU3qS_JTZIbpU-VmgsJ4aNqcI8aqeR2-DIO4fFjdACr4EzbP0cphZSB0MD/exec";
+const $=id=>document.getElementById(id),cards=[...document.querySelectorAll("#hlist .h")],sent=new Set();
+let l="en",timer;
+const clean=s=>s.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim().slice(0,80);
+function log(found,tapped){
+ const words=clean($("hq").value)||"karachi hospitals";if(words.length<3)return;
+ const body=JSON.stringify({box:"services",words,found,tapped:tapped||"",lang:l});if(sent.has(body))return;sent.add(body);
+ fetch(LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,body}).catch(()=>{});
+}
+const skip=new Set(["karachi","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
+// name, Urdu name, extra spellings. The first six show as soon as the box is tapped.
+const AREAS=[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (DHA)","ڈیفنس","dha"],["Gulshan-e-Iqbal","گلشن اقبال","gulshan"],["North Nazimabad","نارتھ ناظم آباد",""],["Korangi","کورنگی",""],
+["Burns Road","برنس روڈ",""],["Bahadurabad","بہادرآباد",""],["PECHS","پی ای سی ایچ ایس",""],["Gulistan-e-Johar","گلستان جوہر","jauhar"],["Nazimabad","ناظم آباد",""],["Gulberg","گلبرگ",""],["Federal B Area","فیڈرل بی ایریا","fb area"],["North Karachi","نارتھ کراچی",""],["Landhi","لانڈھی",""],["Malir","ملیر",""],["Lyari","لیاری",""],["Shah Faisal","شاہ فیصل",""]];
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function mark(text,typed){const i=text.toLowerCase().indexOf(typed);return !typed||i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+typed.length))+"</mark>"+esc(text.slice(i+typed.length))}
+function hide(){$("hsug").hidden=true}
+function suggest(){
+ const t=$("hq").value.trim().toLowerCase(),starts=x=>(" "+x.toLowerCase().replace(/[()-]/g," ")).includes(" "+t)||x.toLowerCase().startsWith(t);
+ const areas=(t?AREAS.filter(a=>a.some(x=>x&&starts(x))):AREAS.slice(0,6)).slice(0,6).map(a=>({a,label:a[0],sub:a[1]}));
+ const hosp=(t.length>1?cards.filter(c=>starts(c.dataset.name)):[]).slice(0,4).map(c=>({c,label:c.dataset.name,sub:l==="en"?"Hospital":"Aspatal"}));
+ const rows=[...hosp,...areas].slice(0,7);
+ $("hsug").replaceChildren(...rows.map(r=>{const b=document.createElement("button");b.type="button";
+  b.innerHTML="<span>"+mark(r.label,t)+"</span><small>"+esc(r.sub)+"</small>";
+  b.onpointerdown=e=>e.preventDefault(); // keep the box focused until the tap lands
+  b.onclick=()=>pick(r);return b}));
+ $("hsug").hidden=!rows.length;
+}
+function pick(r){
+ clearTimeout(timer);hide();$("hq").blur();
+ if(r.a){$("hq").value=r.a[0];log(search());return}
+ $("hq").value=r.label;
+ for(const c of cards){c.hidden=c!==r.c;c.open=c===r.c}
+ $("hnone").hidden=true;say(1);log(1,r.c.dataset.name);
+}
+function say(found){
+ $("hcount").hidden=!found;
+ $("hcount").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein.");
+}
+function search(){
+ let text=$("hq").value.toLowerCase();
+ // an area typed in Urdu script is read as its English name
+ for(const a of [...AREAS].sort((x,y)=>y[1].length-x[1].length))text=text.replace(a[1]," "+a[0].toLowerCase()+" ");
+ const words=text.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
+ const scored=cards.map((c,i)=>({c,i,n:words.filter(w=>(" "+c.dataset.k).includes(" "+w)).length}));
+ const best=Math.max(0,...scored.map(x=>x.n));
+ scored.sort((a,b)=>b.n-a.n||a.i-b.i);
+ for(const x of scored){x.c.hidden=best>0&&!x.n;$("hlist").append(x.c)}
+ // show only matches; with no match show everything, so the list is never empty
+ $("hnone").hidden=!(words.length&&!best);
+ const found=scored.filter(x=>best&&x.n).length;
+ say(found);
+ return found;
+}
+$("hq").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){hide();$("hq").blur()}};
+$("hq").onfocus=suggest;$("hq").onblur=hide;
+$("hq").oninput=()=>{for(const c of cards)c.open=false;search();suggest();clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
+for(const c of cards){
+ c.querySelector("summary").onclick=()=>{if(!c.open)log(0,c.dataset.name)};
+ for(const a of c.querySelectorAll(".act"))a.onclick=()=>log(0,(a.href.startsWith("tel:")?"Call: ":"Directions: ")+c.dataset.name);
+}
+return {lang(x){
+ l=x;
+ for(const e of document.querySelectorAll("#hosp [data-ur]")){e.dataset.en??=e.textContent;e.textContent=e.dataset[l]}
+ $("hq").placeholder=l==="en"?"Type your area or a hospital name":"Apna ilaqa ya hospital ka naam likhein";
+ if($("hq").value)search();
+}};
+};
