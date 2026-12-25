@@ -107,6 +107,7 @@ h2{font-size:17px;margin:22px 0 10px}
 <div id="hlist"></div>
 <p class="note" id="hdisc" hidden data-ur="Fehrist mein hone ka matlab partnership ya sifarish nahi. Phone kar ke tasdeeq karein.">Listing does not mean partnership or endorsement. Please call to confirm.</p>
 </div>
+<div id="olist" aria-live="polite"></div>
 <p class="note" id="hsoon" hidden aria-live="polite"></p>
 </div>
 <h2 id="cih"></h2><div class="cities" id="cities"></div>
@@ -224,13 +225,34 @@ function hospitals(){
  sel.replaceChildren(new Option(l==="en"?"City":"Shehar",""),...HCITIES.map(c=>new Option(c,c)));
  sel.value=hcity;
  const khi=hcity==="Karachi";
- $("hbox").hidden=!(khi&&HS);$("hsoon").hidden=!hcity||khi;
- $("hsoon").textContent=hcity&&!khi?(l==="en"?"We are still adding hospitals in "+hcity+". Please check back soon.":hcity+" ke hospitals ki fehrist abhi ban rahi hai."):"";
+ $("hbox").hidden=!(khi&&HS);
+ others();
  $("hq").readOnly=!(khi&&HS);
  $("hq").placeholder=l==="en"?"Area or hospital":"Ilaqa ya hospital";
  $("hq").setAttribute("aria-label",$("hq").placeholder);
  if(!khi){$("hq").value="";$("hsug").hidden=true}
  if(HS)HS.lang(l);
+}
+// other cities: one main hospital each, kept in hospitals/cities.html
+let OTHER=null;
+function others(){
+ const c=hcity&&hcity!=="Karachi"?hcity:"",box=$("olist"),note=$("hsoon");
+ const cards=c&&OTHER?OTHER.filter(x=>x.dataset.city===c):[];
+ box.replaceChildren(...cards);
+ $("hq").hidden=!!c;
+ for(const x of box.querySelectorAll("[data-ur]")){x.dataset.en??=x.textContent;x.textContent=x.dataset[l]}
+ note.hidden=!c||!OTHER;
+ note.textContent=!c?"":cards.length?(l==="en"?"We are adding more hospitals in "+c+". Please call to confirm before you travel.":c+" ke mazeed hospitals shamil kiye ja rahe hain. Jaane se pehle phone kar ke tasdeeq karein."):(l==="en"?"We are still adding hospitals in "+c+". Please check back soon.":c+" ke hospitals ki fehrist abhi ban rahi hai.");
+}
+async function loadOthers(){
+ if(OTHER)return;
+ try{
+  const page=await(await fetch("hospitals/cities.html")).text();
+  OTHER=[...new DOMParser().parseFromString(page,"text/html").querySelectorAll("#olist .h")];
+  if(!OTHER.length)throw 0;
+  for(const card of OTHER)for(const a of card.querySelectorAll(".act"))a.onclick=()=>log("services",card.dataset.city,1,(a.href.startsWith("tel:")?"Call: ":"Directions: ")+card.dataset.name);
+  others();
+ }catch(e){OTHER=null;location.href="hospitals/cities.html"}
 }
 async function loadHospitals(){
  if(HS||loading)return;loading=true;
@@ -249,7 +271,7 @@ $("hq").onclick=()=>{if(hcity)return;$("hsoon").textContent=l==="en"?"Choose you
 $("hcity").onchange=async()=>{
  hcity=$("hcity").value;if(HS)HS.reset();hospitals();
  if(hcity==="Karachi"){await loadHospitals()}
- else if(hcity)log("services",hcity,0);
+ else if(hcity){log("services",hcity,0);await loadOthers()}
 };
 $("near").onsubmit=e=>{e.preventDefault();asked=true;near();log(["urologist","services","medicines","nursing"][need],$("city").value,0)};
 $("subb").onclick=()=>window.open("https://wa.me/923092193650?text="+encodeURIComponent(T[l].subm),"_blank","noopener");
