@@ -16,6 +16,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;pa
 .lang{font:inherit;cursor:pointer;border:1px solid #1F7A4D;background:#fff;color:#1F7A4D;border-radius:20px;padding:6px 14px;white-space:nowrap;flex:none}
 h1{font:700 28px/1.2 Georgia,serif;color:#0E3B2B;margin:16px 0 12px}
 #q{width:100%;font:inherit;padding:14px 16px;border:2px solid #1F7A4D;border-radius:14px;background:#fff;color:#2D3A33}
+#sug{background:#fff;border:1px solid #d5e3d6;border-radius:12px;margin-top:6px;overflow:hidden}
+#sug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:none;border:0;border-top:1px solid #e6efe7;padding:11px 16px;color:#0E3B2B;cursor:pointer}
+#sug button:first-child{border-top:0}#sug button:hover{background:#EBF2EA}#sug small{color:#5b6b61;white-space:nowrap}#sug mark{background:none;color:inherit;font-weight:700}
 .note{font-size:13px;color:#5C6B63;margin:6px 2px}
 .h{background:#fff;border:1px solid #d5e3d6;border-radius:12px;margin-bottom:8px}.h[open]{border:2px solid #1F7A4D}
 summary{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
@@ -37,6 +40,7 @@ footer{margin-top:30px;background:#0E3B2B;color:#EBF2EA;padding:22px 0;font-size
 <p><a class="back" href="/" style="color:#1F7A4D;font-weight:600"><span data-ur="← Pehla safha">← Home</span></a></p>
 <h1 data-ur="Karachi mein urology hospitals">Urology hospitals in Karachi</h1>
 <input id="q" type="search" autocomplete="off" placeholder="Type your area or a hospital name" aria-label="Type your area or a hospital name">
+<div id="sug" hidden></div>
 <p class="note" data-ur="Website behtar karne ke liye aap ki talash mehfooz hoti hai. Apna naam ya phone number na likhein.">We save what you search, to improve the site. Do not type your name or phone number.</p>
 <p class="note" id="count" hidden aria-live="polite"></p>
 <p class="note" id="none" hidden aria-live="polite"><span data-ur="Kuch nahi mila. Neeche tamam hospitals hain.">No match. All hospitals are shown below.</span></p>
@@ -78,8 +82,39 @@ function log(found,tapped){
  fetch(LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,body}).catch(()=>{});
 }
 const skip=new Set(["karachi","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
+// name, Urdu name, extra spellings. The first six show as soon as the box is tapped.
+const AREAS=[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (DHA)","ڈیفنس","dha"],["Gulshan-e-Iqbal","گلشن اقبال","gulshan"],["North Nazimabad","نارتھ ناظم آباد",""],["Korangi","کورنگی",""],
+["Burns Road","برنس روڈ",""],["Bahadurabad","بہادرآباد",""],["PECHS","پی ای سی ایچ ایس",""],["Gulistan-e-Johar","گلستان جوہر","jauhar"],["Nazimabad","ناظم آباد",""],["Gulberg","گلبرگ",""],["Federal B Area","فیڈرل بی ایریا","fb area"],["North Karachi","نارتھ کراچی",""],["Landhi","لانڈھی",""],["Malir","ملیر",""],["Lyari","لیاری",""],["Shah Faisal","شاہ فیصل",""]];
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function mark(text,typed){const i=text.toLowerCase().indexOf(typed);return !typed||i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+typed.length))+"</mark>"+esc(text.slice(i+typed.length))}
+function hide(){$("sug").hidden=true}
+function suggest(){
+ const t=$("q").value.trim().toLowerCase(),starts=x=>(" "+x.toLowerCase().replace(/[()-]/g," ")).includes(" "+t)||x.toLowerCase().startsWith(t);
+ const areas=(t?AREAS.filter(a=>a.some(x=>x&&starts(x))):AREAS.slice(0,6)).slice(0,6).map(a=>({a,label:a[0],sub:a[1]}));
+ const hosp=(t.length>1?cards.filter(c=>starts(c.dataset.name)):[]).slice(0,4).map(c=>({c,label:c.dataset.name,sub:l==="en"?"Hospital":"Aspatal"}));
+ const rows=[...hosp,...areas].slice(0,7);
+ $("sug").replaceChildren(...rows.map(r=>{const b=document.createElement("button");b.type="button";
+  b.innerHTML="<span>"+mark(r.label,t)+"</span><small>"+esc(r.sub)+"</small>";
+  b.onpointerdown=e=>e.preventDefault(); // keep the box focused until the tap lands
+  b.onclick=()=>pick(r);return b}));
+ $("sug").hidden=!rows.length;
+}
+function pick(r){
+ clearTimeout(timer);hide();$("q").blur();
+ if(r.a){$("q").value=r.a[0];log(search());return}
+ $("q").value=r.label;
+ for(const c of cards){c.hidden=c!==r.c;c.open=c===r.c}
+ $("none").hidden=true;say(1);log(1,r.c.dataset.name);
+}
+function say(found){
+ $("count").hidden=!found;
+ $("count").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein.");
+}
 function search(){
- const words=$("q").value.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
+ let text=$("q").value.toLowerCase();
+ // an area typed in Urdu script is read as its English name
+ for(const a of [...AREAS].sort((x,y)=>y[1].length-x[1].length))text=text.replace(a[1]," "+a[0].toLowerCase()+" ");
+ const words=text.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
  const scored=cards.map((c,i)=>({c,i,n:words.filter(w=>(" "+c.dataset.k).includes(" "+w)).length}));
  const best=Math.max(0,...scored.map(x=>x.n));
  scored.sort((a,b)=>b.n-a.n||a.i-b.i);
@@ -87,12 +122,12 @@ function search(){
  // show only matches; with no match show everything, so the list is never empty
  $("none").hidden=!(words.length&&!best);
  const found=scored.filter(x=>best&&x.n).length;
- $("count").hidden=!found;
- $("count").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein.");
+ say(found);
  return found;
 }
-$("q").onkeydown=e=>{if(e.key==="Enter")$("q").blur()};
-$("q").oninput=()=>{search();clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
+$("q").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){hide();$("q").blur()}};
+$("q").onfocus=suggest;$("q").onblur=hide;
+$("q").oninput=()=>{for(const c of cards)c.open=false;search();suggest();clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
 for(const c of cards){
  c.querySelector("summary").onclick=()=>{if(!c.open)log(0,c.dataset.name)};
  for(const a of c.querySelectorAll(".act"))a.onclick=()=>log(0,(a.href.startsWith("tel:")?"Call: ":"Directions: ")+c.dataset.name);
