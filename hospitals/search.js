@@ -17,6 +17,7 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 function mark(text,typed){const i=text.toLowerCase().indexOf(typed);return !typed||i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+typed.length))+"</mark>"+esc(text.slice(i+typed.length))}
 function hide(){$("hsug").hidden=true}
 function suggest(){
+ if($("hq").readOnly)return hide();
  const t=$("hq").value.trim().toLowerCase(),starts=x=>(" "+x.toLowerCase().replace(/[()-]/g," ")).includes(" "+t)||x.toLowerCase().startsWith(t);
  const areas=(t?AREAS.filter(a=>a.some(x=>x&&starts(x))):AREAS.slice(0,6)).slice(0,6).map(a=>({a,label:a[0],sub:a[1]}));
  const hosp=(t.length>1?cards.filter(c=>starts(c.dataset.name)):[]).slice(0,4).map(c=>({c,label:c.dataset.name,sub:l==="en"?"Hospital":"Aspatal"}));
@@ -63,7 +64,7 @@ for(const c of cards){
 return {lang(x){
  l=x;
  for(const e of document.querySelectorAll("#hosp [data-ur]")){e.dataset.en??=e.textContent;e.textContent=e.dataset[l]}
- $("hq").placeholder=l==="en"?"Type your area or a hospital name":"Apna ilaqa ya hospital ka naam likhein";
+ $("hq").placeholder=l==="en"?"Area or hospital":"Ilaqa ya hospital";
  if($("hq").value)search();
 }};
 };

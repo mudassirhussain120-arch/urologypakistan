@@ -13,3 +13,6 @@
 #hcity,#hq{width:100%;font:inherit;padding:12px 14px;border:2px solid #1F7A4D;border-radius:12px;background:#fff;color:#2D3A33;margin-top:10px}
 #hq:disabled{border-color:#d5e3d6;background:#eef2ee}
 #hlist{margin-top:10px}
+/* home page: small city box, then the longer area box */
+#hrow{display:flex;gap:8px}#hrow #hcity{flex:0 0 auto;width:34%;max-width:170px;padding:12px 6px 12px 10px}#hrow #hq{flex:1;min-width:0}
+#hrow #hq:read-only{border-color:#d5e3d6}

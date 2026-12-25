@@ -99,9 +99,8 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="note" id="cnote"></p>
 <div id="nearres" aria-live="polite"></div>
 <div id="hosp" hidden>
-<select id="hcity" aria-label="City"></select>
+<div id="hrow"><select id="hcity" aria-label="City"></select><input id="hq" type="search" autocomplete="off" readonly></div>
 <div id="hbox" hidden>
-<input id="hq" type="search" autocomplete="off">
 <div id="hsug" hidden></div>
 <p class="note" id="hcount" hidden aria-live="polite"></p>
 <p class="note" id="hnone" hidden aria-live="polite" data-ur="Kuch nahi mila. Neeche tamam hospitals hain.">No match. All hospitals are shown below.</p>
@@ -223,11 +222,15 @@ const HCITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan"
 let HS=null,loading=false,hcity="";
 function hospitals(){
  const sel=$("hcity");
- sel.replaceChildren(new Option(l==="en"?"Choose your city":"Apna shehar chunein",""),...HCITIES.map(c=>new Option(c,c)));
+ sel.replaceChildren(new Option(l==="en"?"City":"Shehar",""),...HCITIES.map(c=>new Option(c,c)));
  sel.value=hcity;
  const khi=hcity==="Karachi";
  $("hbox").hidden=!(khi&&HS);$("hsoon").hidden=!hcity||khi;
  $("hsoon").textContent=hcity&&!khi?(l==="en"?"We are still adding hospitals in "+hcity+". Please check back soon.":hcity+" ke hospitals ki fehrist abhi ban rahi hai."):"";
+ $("hq").readOnly=!(khi&&HS);
+ $("hq").placeholder=l==="en"?"Area or hospital":"Ilaqa ya hospital";
+ $("hq").setAttribute("aria-label",$("hq").placeholder);
+ if(!khi){$("hq").value="";$("hsug").hidden=true}
  if(HS)HS.lang(l);
 }
 async function loadHospitals(){
@@ -242,9 +245,11 @@ async function loadHospitals(){
  }catch(e){location.href="hospitals/karachi.html"}
  loading=false;
 }
+ // the area box waits for a city
+$("hq").onclick=()=>{if(hcity)return;$("hsoon").textContent=l==="en"?"Choose your city first.":"Pehle apna shehar chunein.";$("hsoon").hidden=false};
 $("hcity").onchange=async()=>{
  hcity=$("hcity").value;hospitals();
- if(hcity==="Karachi"){await loadHospitals();$("hq").focus()}
+ if(hcity==="Karachi"){await loadHospitals();$("hq").blur();$("hq").focus()}
  else if(hcity)log("services",hcity,0);
 };
 $("near").onsubmit=e=>{e.preventDefault();asked=true;near();log(["urologist","services","medicines","nursing"][need],$("city").value,0)};
