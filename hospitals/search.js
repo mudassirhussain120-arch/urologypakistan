@@ -1,5 +1,6 @@
 // Urology hospital search, shared by the home page and the city pages. The hospital cards live in the city page.
-window.startHospitals=function(){
+// gate: on the home page the list stays hidden until the person has chosen an area or hospital
+window.startHospitals=function(gate){
 const LOG_URL="https://script.google.com/macros/s/AKfycbwIpQoEBNiU3qS_JTZIbpU-VmgsJ4aNqcI8aqeR2-DIO4fFjdACr4EzbP0cphZSB0MD/exec";
 const $=id=>document.getElementById(id),cards=[...document.querySelectorAll("#hlist .h")],sent=new Set();
 let l="en",timer;
@@ -16,12 +17,20 @@ const AREAS=[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function mark(text,typed){const i=text.toLowerCase().indexOf(typed);return !typed||i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+typed.length))+"</mark>"+esc(text.slice(i+typed.length))}
 function hide(){$("hsug").hidden=true}
+function show(v){
+ if(!gate)return;
+ $("hlist").hidden=$("hdisc").hidden=!v;
+ if(!v)$("hcount").hidden=$("hnone").hidden=true;
+}
+// whatever is typed, show its results (used when no suggestion was tapped)
+function results(){show(!!$("hq").value.trim());if($("hq").value.trim())search()}
 function suggest(){
  if($("hq").readOnly)return hide();
  const t=$("hq").value.trim().toLowerCase(),starts=x=>(" "+x.toLowerCase().replace(/[()-]/g," ")).includes(" "+t)||x.toLowerCase().startsWith(t);
  const areas=(t?AREAS.filter(a=>a.some(x=>x&&starts(x))):AREAS.slice(0,6)).slice(0,6).map(a=>({a,label:a[0],sub:a[1]}));
  const hosp=(t.length>1?cards.filter(c=>starts(c.dataset.name)):[]).slice(0,4).map(c=>({c,label:c.dataset.name,sub:l==="en"?"Hospital":"Aspatal"}));
- const rows=[...hosp,...areas].slice(0,7);
+ const all=gate&&!t?[{all:1,label:l==="en"?"All Karachi hospitals":"Karachi ke tamam hospitals",sub:"تمام"}]:[];
+ const rows=[...hosp,...areas,...all].slice(0,7);
  $("hsug").replaceChildren(...rows.map(r=>{const b=document.createElement("button");b.type="button";
   b.innerHTML="<span>"+mark(r.label,t)+"</span><small>"+esc(r.sub)+"</small>";
   b.onpointerdown=e=>e.preventDefault(); // keep the box focused until the tap lands
@@ -30,6 +39,8 @@ function suggest(){
 }
 function pick(r){
  clearTimeout(timer);hide();$("hq").blur();
+ show(true);
+ if(r.all){$("hq").value="";search();for(const c of cards)c.open=false;log(cards.length,"All hospitals");return}
  if(r.a){$("hq").value=r.a[0];log(search());return}
  $("hq").value=r.label;
  for(const c of cards){c.hidden=c!==r.c;c.open=c===r.c}
@@ -37,7 +48,7 @@ function pick(r){
 }
 function say(found){
  $("hcount").hidden=!found;
- $("hcount").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein.");
+ $("hcount").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+(gate?".":". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein."));
 }
 function search(){
  let text=$("hq").value.toLowerCase();
@@ -54,17 +65,20 @@ function search(){
  say(found);
  return found;
 }
-$("hq").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){hide();$("hq").blur()}};
-$("hq").onfocus=suggest;$("hq").onblur=hide;
-$("hq").oninput=()=>{for(const c of cards)c.open=false;search();suggest();clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
+$("hq").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){hide();$("hq").blur();results()}};
+$("hq").onfocus=suggest;$("hq").onblur=()=>{if(!$("hsug").hidden){hide();if($("hq").value.trim())results()}};
+$("hq").oninput=()=>{for(const c of cards)c.open=false;search();suggest();
+ // while suggestions are showing, wait for a tap; with none to offer, show the results
+ show($("hsug").hidden&&$("hq").value.trim().length>2);clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
 for(const c of cards){
  c.querySelector("summary").onclick=()=>{if(!c.open)log(0,c.dataset.name)};
  for(const a of c.querySelectorAll(".act"))a.onclick=()=>log(0,(a.href.startsWith("tel:")?"Call: ":"Directions: ")+c.dataset.name);
 }
-return {lang(x){
+show(false);
+return {reset(){$("hq").value="";hide();for(const c of cards){c.hidden=false;c.open=false}$("hcount").hidden=$("hnone").hidden=true;show(false)},lang(x){
  l=x;
  for(const e of document.querySelectorAll("#hosp [data-ur]")){e.dataset.en??=e.textContent;e.textContent=e.dataset[l]}
  $("hq").placeholder=l==="en"?"Area or hospital":"Ilaqa ya hospital";
- if($("hq").value)search();
+ if($("hq").value&&!(gate&&$("hlist").hidden))search();
 }};
 };

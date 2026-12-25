@@ -105,7 +105,7 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="note" id="hcount" hidden aria-live="polite"></p>
 <p class="note" id="hnone" hidden aria-live="polite" data-ur="Kuch nahi mila. Neeche tamam hospitals hain.">No match. All hospitals are shown below.</p>
 <div id="hlist"></div>
-<p class="note" data-ur="Fehrist mein hone ka matlab partnership ya sifarish nahi. Phone kar ke tasdeeq karein.">Listing does not mean partnership or endorsement. Please call to confirm.</p>
+<p class="note" id="hdisc" hidden data-ur="Fehrist mein hone ka matlab partnership ya sifarish nahi. Phone kar ke tasdeeq karein.">Listing does not mean partnership or endorsement. Please call to confirm.</p>
 </div>
 <p class="note" id="hsoon" hidden aria-live="polite"></p>
 </div>
@@ -240,16 +240,16 @@ async function loadHospitals(){
   const cards=new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h");
   if(!cards.length)throw 0;
   $("hlist").replaceChildren(...cards);
-  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=2";s.onload=ok;s.onerror=no;document.head.append(s)});
-  HS=startHospitals();hospitals();
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=3";s.onload=ok;s.onerror=no;document.head.append(s)});
+  HS=startHospitals(true);hospitals();
  }catch(e){location.href="hospitals/karachi.html"}
  loading=false;
 }
  // the area box waits for a city
 $("hq").onclick=()=>{if(hcity)return;$("hsoon").textContent=l==="en"?"Choose your city first.":"Pehle apna shehar chunein.";$("hsoon").hidden=false};
 $("hcity").onchange=async()=>{
- hcity=$("hcity").value;hospitals();
- if(hcity==="Karachi"){await loadHospitals();$("hq").blur();$("hq").focus()}
+ hcity=$("hcity").value;if(HS)HS.reset();hospitals();
+ if(hcity==="Karachi"){await loadHospitals()}
  else if(hcity)log("services",hcity,0);
 };
 $("near").onsubmit=e=>{e.preventDefault();asked=true;near();log(["urologist","services","medicines","nursing"][need],$("city").value,0)};
