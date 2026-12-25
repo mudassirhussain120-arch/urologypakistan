@@ -38,6 +38,7 @@ footer{margin-top:30px;background:#0E3B2B;color:#EBF2EA;padding:22px 0;font-size
 <h1 data-ur="Karachi mein urology hospitals">Urology hospitals in Karachi</h1>
 <input id="q" type="search" autocomplete="off" placeholder="Type your area or a hospital name" aria-label="Type your area or a hospital name">
 <p class="note" data-ur="Website behtar karne ke liye aap ki talash mehfooz hoti hai. Apna naam ya phone number na likhein.">We save what you search, to improve the site. Do not type your name or phone number.</p>
+<p class="note" id="count" hidden aria-live="polite"></p>
 <p class="note" id="none" hidden aria-live="polite"><span data-ur="Kuch nahi mila. Neeche tamam hospitals hain.">No match. All hospitals are shown below.</span></p>
 <div id="list">
 <details class="h" data-name="SIUT (Sindh Institute of Urology and Transplantation)" data-k="siut (sindh institute of urology and transplantation) sardar yaqoob ali khan road, near civil hospital south / city centre civil hospital saddar burns road city centre south"><summary><b>SIUT (Sindh Institute of Urology and Transplantation)</b><small>South / City centre</small><em class="public" data-ur="Sarkari / muft">Public</em></summary><div class="b"><p>Sardar Yaqoob Ali Khan Road, near Civil Hospital, Karachi</p><div class="btns"><a class="act" href="tel:111000313"><span data-ur="Phone karein">Call</span> 111-000-313</a><a class="act alt" href="https://www.google.com/maps/dir/?api=1&destination=SIUT%2C%20Sardar%20Yaqoob%20Ali%20Khan%20Road%2C%20near%20Civil%20Hospital%2C%20Karachi" target="_blank" rel="noopener"><span data-ur="Raasta dekhein">Directions</span></a></div><p class="web"><a href="https://siut.org/" target="_blank" rel="noopener"><span data-ur="Hospital ki website">Hospital website</span></a></p></div></details>
@@ -67,6 +68,7 @@ let l="en",timer;try{l=localStorage.getItem("lang")==="ur"?"ur":"en"}catch(e){}
 function draw(){
  for(const x of document.querySelectorAll("[data-ur]")){x.dataset.en??=x.textContent;x.textContent=x.dataset[l]}
  $("lang").textContent=l==="en"?"Roman Urdu":"English";document.documentElement.lang=l==="en"?"en":"ur-Latn";
+ if($("q").value)search();
  $("q").placeholder=l==="en"?"Type your area or a hospital name":"Apna ilaqa ya hospital ka naam likhein";
 }
 const clean=s=>s.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim().slice(0,80);
@@ -81,11 +83,15 @@ function search(){
  const scored=cards.map((c,i)=>({c,i,n:words.filter(w=>(" "+c.dataset.k).includes(" "+w)).length}));
  const best=Math.max(0,...scored.map(x=>x.n));
  scored.sort((a,b)=>b.n-a.n||a.i-b.i);
- for(const x of scored){x.c.hidden=false;$("list").append(x.c)}
- // matches on top, the rest stay below so the list is never empty
+ for(const x of scored){x.c.hidden=best>0&&!x.n;$("list").append(x.c)}
+ // show only matches; with no match show everything, so the list is never empty
  $("none").hidden=!(words.length&&!best);
- return scored.filter(x=>best&&x.n===best).length;
+ const found=scored.filter(x=>best&&x.n).length;
+ $("count").hidden=!found;
+ $("count").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein.");
+ return found;
 }
+$("q").onkeydown=e=>{if(e.key==="Enter")$("q").blur()};
 $("q").oninput=()=>{search();clearTimeout(timer);timer=setTimeout(()=>log(search()),2000)};
 for(const c of cards){
  c.querySelector("summary").onclick=()=>{if(!c.open)log(0,c.dataset.name)};
