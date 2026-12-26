@@ -10,7 +10,7 @@ function log(found,tapped){
  const body=JSON.stringify({box:"services",words,found,tapped:tapped||"",lang:l});if(sent.has(body))return;sent.add(body);
  fetch(LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,body}).catch(()=>{});
 }
-const skip=new Set(["karachi","lahore","peshawar","islamabad","quetta","multan","faisalabad","hyderabad","town","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
+const skip=new Set(["karachi","lahore","peshawar","islamabad","quetta","multan","faisalabad","hyderabad","town","hospital","hospitals","urology","near","me","in","no","road","area","the","mein"]);
 // name, Urdu name, extra spellings. The first six show as soon as the box is tapped.
 const AREAS=city==="Hyderabad"?[["Latifabad","لطیف آباد",""],["Saddar","صدر","sadar doctors lane"],["Jamshoro","جامشورو",""],["Jamshoro Road","جامشورو روڈ",""],["Heerabad","ہیرآباد","civil"],["Bypass Road","بائی پاس","bypass"]]:city==="Faisalabad"?[["Satyana Road","ستیانہ روڈ","satiana"],["Peoples Colony","پیپلز کالونی",""],["Jaranwala Road","جڑانوالہ روڈ",""],["Sargodha Road","سرگودھا روڈ",""],["Susan Road","سوساں روڈ",""],["Madina Town","مدینہ ٹاؤن",""],["Gulistan Colony","گلستان کالونی",""],["Sheikhupura Road","شیخوپورہ روڈ",""],["Jinnah Colony","جناح کالونی",""],["Jail Road","جیل روڈ",""]]:city==="Multan"?[["Nishtar Road","نشتر روڈ",""],["Chungi No. 1","چونگی نمبر ایک","chungi suraj miani"],["Bosan Road","بوسن روڈ","gulgasht"],["Khanewal Road","خانیوال روڈ",""],["Abdali Road","ابدالی روڈ",""],["New Multan","نیو ملتان",""],["Sher Shah Road","شیر شاہ روڈ",""],["Officers Colony","آفیسرز کالونی",""],["Kalma Chowk","کلمہ چوک",""]]:city==="Quetta"?[["Zarghoon Road","زرغون روڈ","zarghun zarghon"],["City centre","اندرون شہر",""],["Patel Road","پٹیل روڈ",""],["Airport Road","ایئرپورٹ روڈ",""],["Jinnah Road","جناح روڈ",""],["Satellite Town","سیٹلائٹ ٹاؤن",""],["Saryab Road","سریاب روڈ","sariab"],["Samungli Road","سمنگلی روڈ",""],["Brewery Road","بروری روڈ",""],["Alamdar Road","علمدار روڈ",""],["Model Town","ماڈل ٹاؤن",""]]:city==="Islamabad"?[["G-8","جی ایٹ","g8"],["F-8","ایف ایٹ","f8"],["Blue Area","بلیو ایریا",""],["G-9","جی نائن","g9"],["G-6","جی سکس","g6"],["F-10","ایف ٹین","f10"],["G-10","جی ٹین","g10"],["G-11","جی الیون","g11"],["H-8","ایچ ایٹ","h8"],["E-11","ای الیون","e11"],["Bahria Town","بحریہ ٹاؤن",""],["CBR Town","سی بی آر ٹاؤن","cbr"],["Murree Road","مری روڈ",""],["Lehtrar Road","لہتراڑ روڈ",""]]:city==="Peshawar"?[["Hayatabad","حیات آباد",""],["Dabgari Gardens","ڈبگری","dabgari"],["University Road","یونیورسٹی روڈ",""],["Tahkal","تہکال",""],["G.T. Road","جی ٹی روڈ","gt"],["City centre","اندرون شہر","saddar"],["Ring Road","رنگ روڈ",""],["Charsadda Road","چارسدہ روڈ",""],["Jamrud Road","جمرود روڈ",""]]:city==="Lahore"?[["Johar Town","جوہر ٹاؤن","jauhar"],["Gulberg","گلبرگ",""],["DHA (Defence)","ڈیفنس","defence"],["Model Town","ماڈل ٹاؤن",""],["Garden Town","گارڈن ٹاؤن",""],["Jail Road","جیل روڈ",""],
 ["Faisal Town","فیصل ٹاؤن",""],["Cantt","کینٹ",""],["Ferozepur Road","فیروزپور روڈ","ferozpur"],["Raiwind Road","رائیونڈ روڈ",""],["Bahria Town","بحریہ ٹاؤن",""],["Shadman","شادمان",""],["Allama Iqbal Town","علامہ اقبال ٹاؤن",""],["Wapda Town","واپڈا ٹاؤن",""],["Shahdara","شاہدرہ",""],["Samanabad","سمن آباد",""],["Township","ٹاؤن شپ",""]]:[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (DHA)","ڈیفنس","dha"],["Gulshan-e-Iqbal","گلشن اقبال","gulshan"],["North Nazimabad","نارتھ ناظم آباد",""],["Korangi","کورنگی",""],
@@ -28,15 +28,16 @@ function results(){show(!!$("hq").value.trim());if($("hq").value.trim())search()
 function suggest(){
  if($("hq").readOnly)return hide();
  const t=$("hq").value.trim().toLowerCase(),starts=x=>(" "+x.toLowerCase().replace(/[()-]/g," ")).includes(" "+t)||x.toLowerCase().startsWith(t);
- const areas=(t?AREAS.filter(a=>a.some(x=>x&&starts(x))):AREAS.slice(0,6)).slice(0,6).map(a=>({a,label:a[0],sub:a[1]}));
+ const busy=AREAS.map(a=>({a,label:a[0],sub:a[1],n:count(a[0])})).filter(r=>r.n).sort((x,y)=>y.n-x.n);
+ const areas=t?busy.filter(r=>r.a.some(x=>x&&starts(x))).slice(0,6):busy;
  const hosp=(t.length>1?cards.filter(c=>starts(c.dataset.name)):[]).slice(0,4).map(c=>({c,label:c.dataset.name,sub:l==="en"?"Hospital":"Aspatal"}));
- const all=gate&&!t?[{all:1,label:l==="en"?"All "+city+" hospitals":city+" ke tamam hospitals",sub:"تمام"}]:[];
- const rows=[...hosp,...areas,...all].slice(0,7);
+ const all=!t?[{all:1,label:l==="en"?"All "+city+" hospitals":city+" ke tamam hospitals",sub:"تمام"}]:[];
+ const rows=t?[...hosp,...areas].slice(0,7):[...all,...areas]; // empty box: the whole list, which scrolls
  $("hsug").replaceChildren(...rows.map(r=>{const b=document.createElement("button");b.type="button";
   b.innerHTML="<span>"+mark(r.label,t)+"</span><small>"+esc(r.sub)+"</small>";
   b.onpointerdown=e=>e.preventDefault(); // keep the box focused until the tap lands
   b.onclick=()=>pick(r);return b}));
- $("hsug").hidden=!rows.length;
+ $("hsug").hidden=!rows.length;$("hsug").scrollTop=0;
 }
 function pick(r){
  clearTimeout(timer);hide();$("hq").blur();
@@ -51,23 +52,36 @@ function say(found){
  $("hcount").hidden=!found;
  $("hcount").textContent=found+(l==="en"?" of "+cards.length+" hospitals shown":" hospitals mil gaye")+(gate?".":". "+(l==="en"?"Clear the box to see all.":"Sab dekhne ke liye box khali karein."));
 }
-function search(){
- let text=$("hq").value.toLowerCase();
+// "G.T. Road", "g t road" and "gt road" are the same
+const gt=t=>t.replace(/\bg\.?\s?t\.?(?![a-z0-9])/g,"gt");
+function wordsOf(value){
+ let text=value.toLowerCase();
  // an area typed in Urdu script is read as its English name
  for(const a of [...AREAS].sort((x,y)=>y[1].length-x[1].length))text=text.replace(a[1]," "+a[0].toLowerCase()+" ");
  if(city==="Islamabad")text=text.replace(/\b([a-i])[\s-]*(\d{1,2})(?:\/\d)?(?!\d)/g,"$1$2"); // sectors: "G-8", "g 8/4" and "g8" are one word
- const words=text.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
- const scored=cards.map((c,i)=>({c,i,n:words.filter(w=>(" "+c.dataset.k).includes(" "+w)).length}));
+ text=gt(text);
+ // two spellings of one place, so either one counts
+ text=text.replace(/gulistan[\s-]*(e[\s-]*)?(johar|jauhar)/g,"johar jauhar").replace(/(defence \(dha\)|dha \(defence\))/g,"dha");
+ return text.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
+}
+const hits=(c,words)=>words.filter(w=>(" "+gt(c.dataset.k)).includes(" "+w)).length;
+// only the hospitals that match the most words, so "Officers Colony" does not bring in every other colony
+const count=name=>{const w=wordsOf(name),n=cards.map(c=>hits(c,w)),best=Math.max(0,...n);return best?n.filter(x=>x===best).length:0};
+// every area that has a hospital, busiest first
+function search(){
+ const words=wordsOf($("hq").value);
+ const scored=cards.map((c,i)=>({c,i,n:hits(c,words)}));
  const best=Math.max(0,...scored.map(x=>x.n));
  scored.sort((a,b)=>b.n-a.n||a.i-b.i);
- for(const x of scored){x.c.hidden=best>0&&!x.n;$("hlist").append(x.c)}
+ for(const x of scored){x.c.hidden=best>0&&x.n<best;$("hlist").append(x.c)}
  // show only matches; with no match show everything, so the list is never empty
  $("hnone").hidden=!(words.length&&!best);
- const found=scored.filter(x=>best&&x.n).length;
+ const found=scored.filter(x=>best&&x.n===best).length;
  say(found);
  return found;
 }
 $("hq").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){hide();$("hq").blur();results()}};
+$("hsug").onmousedown=e=>e.preventDefault(); // using the scrollbar must not close the list
 $("hq").onfocus=suggest;$("hq").onblur=()=>{if(!$("hsug").hidden){hide();if($("hq").value.trim())results()}};
 $("hq").oninput=()=>{for(const c of cards)c.open=false;search();suggest();
  // while suggestions are showing, wait for a tap; with none to offer, show the results

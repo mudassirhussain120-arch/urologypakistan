@@ -1,5 +1,5 @@
 #hq{width:100%;font:inherit;padding:14px 16px;border:2px solid #1F7A4D;border-radius:14px;background:#fff;color:#2D3A33}
-#hsug{background:#fff;border:1px solid #d5e3d6;border-radius:12px;margin-top:6px;overflow:hidden}
+#hsug{background:#fff;border:1px solid #d5e3d6;border-radius:12px;margin-top:6px;max-height:min(55vh,372px);overflow-y:auto;overscroll-behavior:contain}
 #hsug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;background:none;border:0;border-top:1px solid #e6efe7;padding:11px 16px;color:#0E3B2B;cursor:pointer}
 #hsug button:first-child{border-top:0}#hsug button:hover{background:#EBF2EA}#hsug small{color:#5b6b61;white-space:nowrap}#hsug mark{background:none;color:inherit;font-weight:700}
 #hosp .h{background:#fff;border:1px solid #d5e3d6;border-radius:12px;margin-bottom:8px}#hosp .h[open]{border:2px solid #1F7A4D}
