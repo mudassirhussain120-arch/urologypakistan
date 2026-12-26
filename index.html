@@ -252,7 +252,7 @@ function others(){
 async function loadOthers(){
  if(OTHER)return;
  try{
-  const page=await(await fetch("hospitals/cities.html")).text();
+  const page=await(await fetch("hospitals/cities.html",{cache:"no-cache"})).text();
   OTHER=[...new DOMParser().parseFromString(page,"text/html").querySelectorAll("#olist .h")];
   if(!OTHER.length)throw 0;
   for(const card of OTHER)for(const a of card.querySelectorAll(".act"))a.onclick=()=>log("services",card.dataset.city,1,(a.href.startsWith("tel:")?"Call: ":"Directions: ")+card.dataset.name);
@@ -262,7 +262,7 @@ async function loadOthers(){
 async function loadHospitals(){
  if(HS||loading)return;loading=true;
  try{
-  const page=await(await fetch("hospitals/karachi.html")).text();
+  const page=await(await fetch("hospitals/karachi.html",{cache:"no-cache"})).text();
   const cards=new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h");
   if(!cards.length)throw 0;
   $("hlist").replaceChildren(...cards);
