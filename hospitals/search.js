@@ -10,9 +10,9 @@ function log(found,tapped){
  const body=JSON.stringify({box:"services",words,found,tapped:tapped||"",lang:l});if(sent.has(body))return;sent.add(body);
  fetch(LOG_URL,{method:"POST",mode:"no-cors",keepalive:true,body}).catch(()=>{});
 }
-const skip=new Set(["karachi","lahore","peshawar","town","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
+const skip=new Set(["karachi","lahore","peshawar","islamabad","town","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
 // name, Urdu name, extra spellings. The first six show as soon as the box is tapped.
-const AREAS=city==="Peshawar"?[["Hayatabad","حیات آباد",""],["Dabgari Gardens","ڈبگری","dabgari"],["University Road","یونیورسٹی روڈ",""],["Tahkal","تہکال",""],["G.T. Road","جی ٹی روڈ","gt"],["City centre","اندرون شہر","saddar"],["Ring Road","رنگ روڈ",""],["Charsadda Road","چارسدہ روڈ",""],["Jamrud Road","جمرود روڈ",""]]:city==="Lahore"?[["Johar Town","جوہر ٹاؤن","jauhar"],["Gulberg","گلبرگ",""],["DHA (Defence)","ڈیفنس","defence"],["Model Town","ماڈل ٹاؤن",""],["Garden Town","گارڈن ٹاؤن",""],["Jail Road","جیل روڈ",""],
+const AREAS=city==="Islamabad"?[["G-8","جی ایٹ","g8"],["F-8","ایف ایٹ","f8"],["Blue Area","بلیو ایریا",""],["G-9","جی نائن","g9"],["G-6","جی سکس","g6"],["F-10","ایف ٹین","f10"],["G-10","جی ٹین","g10"],["G-11","جی الیون","g11"],["H-8","ایچ ایٹ","h8"],["E-11","ای الیون","e11"],["Bahria Town","بحریہ ٹاؤن",""],["CBR Town","سی بی آر ٹاؤن","cbr"],["Murree Road","مری روڈ",""],["Lehtrar Road","لہتراڑ روڈ",""]]:city==="Peshawar"?[["Hayatabad","حیات آباد",""],["Dabgari Gardens","ڈبگری","dabgari"],["University Road","یونیورسٹی روڈ",""],["Tahkal","تہکال",""],["G.T. Road","جی ٹی روڈ","gt"],["City centre","اندرون شہر","saddar"],["Ring Road","رنگ روڈ",""],["Charsadda Road","چارسدہ روڈ",""],["Jamrud Road","جمرود روڈ",""]]:city==="Lahore"?[["Johar Town","جوہر ٹاؤن","jauhar"],["Gulberg","گلبرگ",""],["DHA (Defence)","ڈیفنس","defence"],["Model Town","ماڈل ٹاؤن",""],["Garden Town","گارڈن ٹاؤن",""],["Jail Road","جیل روڈ",""],
 ["Faisal Town","فیصل ٹاؤن",""],["Cantt","کینٹ",""],["Ferozepur Road","فیروزپور روڈ","ferozpur"],["Raiwind Road","رائیونڈ روڈ",""],["Bahria Town","بحریہ ٹاؤن",""],["Shadman","شادمان",""],["Allama Iqbal Town","علامہ اقبال ٹاؤن",""],["Wapda Town","واپڈا ٹاؤن",""],["Shahdara","شاہدرہ",""],["Samanabad","سمن آباد",""],["Township","ٹاؤن شپ",""]]:[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (DHA)","ڈیفنس","dha"],["Gulshan-e-Iqbal","گلشن اقبال","gulshan"],["North Nazimabad","نارتھ ناظم آباد",""],["Korangi","کورنگی",""],
 ["Burns Road","برنس روڈ",""],["Bahadurabad","بہادرآباد",""],["PECHS","پی ای سی ایچ ایس",""],["Gulistan-e-Johar","گلستان جوہر","jauhar"],["Nazimabad","ناظم آباد",""],["Gulberg","گلبرگ",""],["Federal B Area","فیڈرل بی ایریا","fb area"],["North Karachi","نارتھ کراچی",""],["Landhi","لانڈھی",""],["Malir","ملیر",""],["Lyari","لیاری",""],["Shah Faisal","شاہ فیصل",""],["Bahria Town","بحریہ ٹاؤن",""],["Gulshan-e-Maymar","گلشن معمار","maymar"]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -55,6 +55,7 @@ function search(){
  let text=$("hq").value.toLowerCase();
  // an area typed in Urdu script is read as its English name
  for(const a of [...AREAS].sort((x,y)=>y[1].length-x[1].length))text=text.replace(a[1]," "+a[0].toLowerCase()+" ");
+ if(city==="Islamabad")text=text.replace(/\b([a-i])[\s-]*(\d{1,2})(?:\/\d)?(?!\d)/g,"$1$2"); // sectors: "G-8", "g 8/4" and "g8" are one word
  const words=text.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!skip.has(w));
  const scored=cards.map((c,i)=>({c,i,n:words.filter(w=>(" "+c.dataset.k).includes(" "+w)).length}));
  const best=Math.max(0,...scored.map(x=>x.n));
