@@ -269,7 +269,7 @@ async function loadHospitals(){
    const cards=[...new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h")];
    if(!cards.length)throw 0;PAGES[city]=cards;
   }
-  if(!window.startHospitals)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=6";s.onload=ok;s.onerror=no;document.head.append(s)});
+  if(!window.startHospitals)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=7";s.onload=ok;s.onerror=no;document.head.append(s)});
   $("hlist").replaceChildren(...PAGES[city]);
   for(const c of PAGES[city]){c.hidden=false;c.open=false}
   HS=startHospitals(true,city);hsCity=city;HS.reset();hospitals();
