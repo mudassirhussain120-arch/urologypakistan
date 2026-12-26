@@ -225,7 +225,7 @@ function near(){
 // hospitals: choose the city, then search by area or hospital name
 const HCITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Hyderabad","Quetta"];
 let HS=null,hsCity="",loading=false,hcity="";
-const LISTS={Karachi:"karachi",Lahore:"lahore"},PAGES={}; // cities with a full list
+const LISTS={Karachi:"karachi",Lahore:"lahore",Peshawar:"peshawar"},PAGES={}; // cities with a full list
 function hospitals(){
  const sel=$("hcity");
  sel.replaceChildren(new Option(l==="en"?"City":"Shehar",""),...HCITIES.map(c=>new Option(c,c)));
@@ -269,7 +269,7 @@ async function loadHospitals(){
    const cards=[...new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h")];
    if(!cards.length)throw 0;PAGES[city]=cards;
   }
-  if(!window.startHospitals)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=5";s.onload=ok;s.onerror=no;document.head.append(s)});
+  if(!window.startHospitals)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=6";s.onload=ok;s.onerror=no;document.head.append(s)});
   $("hlist").replaceChildren(...PAGES[city]);
   for(const c of PAGES[city]){c.hidden=false;c.open=false}
   HS=startHospitals(true,city);hsCity=city;HS.reset();hospitals();
