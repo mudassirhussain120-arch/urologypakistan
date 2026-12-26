@@ -13,7 +13,7 @@ function log(found,tapped){
 const skip=new Set(["karachi","hospital","hospitals","urology","near","me","in","road","area","the","mein"]);
 // name, Urdu name, extra spellings. The first six show as soon as the box is tapped.
 const AREAS=[["Saddar","صدر","cantt"],["Clifton","کلفٹن",""],["Defence (DHA)","ڈیفنس","dha"],["Gulshan-e-Iqbal","گلشن اقبال","gulshan"],["North Nazimabad","نارتھ ناظم آباد",""],["Korangi","کورنگی",""],
-["Burns Road","برنس روڈ",""],["Bahadurabad","بہادرآباد",""],["PECHS","پی ای سی ایچ ایس",""],["Gulistan-e-Johar","گلستان جوہر","jauhar"],["Nazimabad","ناظم آباد",""],["Gulberg","گلبرگ",""],["Federal B Area","فیڈرل بی ایریا","fb area"],["North Karachi","نارتھ کراچی",""],["Landhi","لانڈھی",""],["Malir","ملیر",""],["Lyari","لیاری",""],["Shah Faisal","شاہ فیصل",""]];
+["Burns Road","برنس روڈ",""],["Bahadurabad","بہادرآباد",""],["PECHS","پی ای سی ایچ ایس",""],["Gulistan-e-Johar","گلستان جوہر","jauhar"],["Nazimabad","ناظم آباد",""],["Gulberg","گلبرگ",""],["Federal B Area","فیڈرل بی ایریا","fb area"],["North Karachi","نارتھ کراچی",""],["Landhi","لانڈھی",""],["Malir","ملیر",""],["Lyari","لیاری",""],["Shah Faisal","شاہ فیصل",""],["Bahria Town","بحریہ ٹاؤن",""],["Gulshan-e-Maymar","گلشن معمار","maymar"]];
 const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function mark(text,typed){const i=text.toLowerCase().indexOf(typed);return !typed||i<0?esc(text):esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+typed.length))+"</mark>"+esc(text.slice(i+typed.length))}
 function hide(){$("hsug").hidden=true}

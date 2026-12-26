@@ -266,7 +266,7 @@ async function loadHospitals(){
   const cards=new DOMParser().parseFromString(page,"text/html").querySelectorAll("#hlist .h");
   if(!cards.length)throw 0;
   $("hlist").replaceChildren(...cards);
-  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=3";s.onload=ok;s.onerror=no;document.head.append(s)});
+  await new Promise((ok,no)=>{const s=document.createElement("script");s.src="hospitals/search.js?v=4";s.onload=ok;s.onerror=no;document.head.append(s)});
   HS=startHospitals(true);hospitals();
  }catch(e){location.href="hospitals/karachi.html"}
  loading=false;
