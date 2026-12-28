@@ -87,7 +87,7 @@ h2{font-size:17px;margin:22px 0 10px}
 #fb{--i:url("data:image/svg+xml,%3Csvg role=%22img%22 viewBox=%220 0 24 24%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ctitle%3EFacebook%3C/title%3E%3Cpath d=%22M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z%22/%3E%3C/svg%3E")}
 </style>
 <link rel="stylesheet" href="/hospitals/hospitals.css?v=4">
-<link rel="stylesheet" href="/urologists/urologists.css?v=1">
+<link rel="stylesheet" href="/urologists/urologists.css?v=2">
 </head>
 <body>
 
@@ -108,7 +108,7 @@ h2{font-size:17px;margin:22px 0 10px}
 <p class="note" id="cnote"></p>
 <div id="nearres" aria-live="polite"></div>
 <div id="uro" hidden>
-<div id="urow"><select id="ucity" aria-label="City"></select></div>
+<div id="urow"><select id="ucity" aria-label="City"></select><input id="uq" type="search" autocomplete="off" readonly></div>
 <div id="ubox" hidden></div>
 <p class="note" id="usoon" hidden aria-live="polite"></p>
 </div>
@@ -236,19 +236,24 @@ function near(){
 let US=null,ucity="";
 function urologists(){
  const sel=$("ucity");
- sel.replaceChildren(new Option(l==="en"?"Choose your city":"Apna shehar chunein",""),...HCITIES.map(c=>new Option(c,c)));
+ sel.replaceChildren(new Option(l==="en"?"City":"Shehar",""),...HCITIES.map(c=>new Option(c,c)));
  sel.value=ucity;
- $("ubox").hidden=!(ucity==="Karachi"&&US);
+ const ready=ucity==="Karachi"&&!!US,other=!!ucity&&ucity!=="Karachi";
+ $("ubox").hidden=!ready;
+ $("uq").readOnly=!ready;$("uq").hidden=other;
+ $("uq").placeholder=l==="en"?"Name or hospital":"Naam ya hospital";
+ $("uq").setAttribute("aria-label",$("uq").placeholder);
  $("usoon").hidden=!ucity||ucity==="Karachi";
  $("usoon").textContent=l==="en"?"We are still adding urologists in "+ucity+". Please check back soon.":ucity+" ke urologists ki fehrist abhi ban rahi hai.";
  if(US)US.lang(l);
 }
 async function loadUrologists(){
- if(!window.startUrologists)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="urologists/search.js?v=1";s.onload=ok;s.onerror=no;document.head.append(s)});
- US=US||startUrologists($("ubox"),(found,tapped)=>log("services",$("ubox").querySelector("#uq").value||"karachi urologists",found,tapped));
+ if(!window.startUrologists)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="urologists/search.js?v=2";s.onload=ok;s.onerror=no;document.head.append(s)});
+ US=US||startUrologists($("ubox"),(found,tapped)=>log("services",$("uq").value||"karachi urologists",found,tapped));
  urologists();
 }
-$("ucity").onchange=()=>{ucity=$("ucity").value;urologists();if(ucity==="Karachi")loadUrologists();else if(ucity)log("services",ucity+" urologists",0)};
+$("uq").onclick=()=>{if(ucity)return;$("usoon").textContent=l==="en"?"Choose your city first.":"Pehle apna shehar chunein.";$("usoon").hidden=false};
+$("ucity").onchange=()=>{ucity=$("ucity").value;if(US)US.reset();urologists();if(ucity==="Karachi")loadUrologists();else if(ucity)log("services",ucity+" urologists",0)};
 // hospitals: choose the city, then search by area or hospital name
 const HCITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Hyderabad","Quetta"];
 let HS=null,hsCity="",loading=false,hcity="";

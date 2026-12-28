@@ -9,8 +9,8 @@ const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!["dr","doctor","urologist","urologists","hospital","karachi","in","near","me"].includes(w));
 const keys=d=>" "+norm(d.n+" "+d.h.join(" ")+" "+d.h.map(h=>HOS[h].area).join(" ")).join(" ");
 let l="en",timer;
-box.innerHTML='<input id="uq" type="search" autocomplete="off"><div id="usug" hidden></div><p class="note" id="ucount" hidden aria-live="polite"></p><div id="ulist"></div><div id="ufoot" hidden><p class="note" id="unote"></p><p class="note"><a id="ufix" href="https://wa.me/923092193650?text=Urologist%20listing%3A%20correction%20or%20removal" target="_blank" rel="noopener"></a></p></div>';
-const $=id=>box.querySelector("#"+id);
+box.innerHTML='<div id="usug" hidden></div><p class="note" id="ucount" hidden aria-live="polite"></p><div id="ulist"></div><div id="ufoot" hidden><p class="note" id="unote"></p><p class="note"><a id="ufix" href="https://wa.me/923092193650?text=Urologist%20listing%3A%20correction%20or%20removal" target="_blank" rel="noopener"></a></p></div>';
+const $=id=>document.getElementById(id);
 function card(d){const c=document.createElement("details");c.className="h";
 c.innerHTML="<summary><b>"+esc(d.n)+"</b><small>"+esc(d.h.join(", "))+"</small></summary><div class=\"b\">"+(d.q?"<p>"+esc(d.q)+"</p>":"")+(d.g?"<p>"+esc(d.g)+"</p>":"")+d.h.map(h=>{const x=HOS[h];return "<p class=\"hn\">"+esc(h)+"</p><div class=\"btns\">"+(x.tel?'<a class="act" href="'+x.tel+'">'+T[l].call+" "+esc(x.num)+"</a>":"")+(x.map?'<a class="act alt" href="'+x.map+'" target="_blank" rel="noopener">'+T[l].dir+"</a>":"")+"</div>"}).join("")+"</div>";
 c.querySelector("summary").onclick=()=>{if(!c.open)log(0,d.n)};
@@ -19,7 +19,8 @@ return c}
 function render(list,shown){$("ulist").replaceChildren(...list.map(card));$("ufoot").hidden=!shown;$("ucount").hidden=!shown;$("ucount").textContent=list.length?list.length+T[l].n:T[l].none}
 function search(){const w=norm($("uq").value);if(!$("uq").value.trim())return render([],false);
 const r=DOCS.filter(d=>w.every(x=>keys(d).includes(" "+x)));render(r,true);return r.length}
-function suggest(){const t=$("uq").value.trim().toLowerCase(),has=x=>(" "+x.toLowerCase()).includes(" "+t);
+function suggest(){if($("uq").readOnly){$("usug").hidden=true;return}
+const t=$("uq").value.trim().toLowerCase(),has=x=>(" "+x.toLowerCase()).includes(" "+t);
 const hs=Object.keys(HOS).filter(h=>!t||has(h)).map(h=>({v:h,sub:T[l].hos}));
 const as=AREAS.filter(a=>!t||has(a)).map(a=>({v:a,sub:T[l].area}));
 const ds=t.length>1?DOCS.filter(d=>has(d.n.slice(3))).slice(0,5).map(d=>({v:d.n,d,sub:d.h[0]})):[];
@@ -31,8 +32,8 @@ if(r.all){$("uq").value="";render(DOCS,true);log(DOCS.length,"All urologists");r
 $("uq").value=r.v;
 if(r.d){render([r.d],true);$("ulist").firstChild.open=true;log(1,r.d.n);return}
 log(search())}
-$("uq").onfocus=suggest;$("uq").onblur=()=>{$("usug").hidden=true};$("usug").onmousedown=e=>e.preventDefault();
+$("uq").onfocus=suggest;$("uq").addEventListener("click",suggest);$("uq").onblur=()=>{$("usug").hidden=true};$("usug").onmousedown=e=>e.preventDefault();
 $("uq").oninput=()=>{search();suggest();clearTimeout(timer);timer=setTimeout(()=>log(search()||0),2000)};
 $("uq").onkeydown=e=>{if(e.key==="Enter"||e.key==="Escape"){$("uq").blur();search()}};
-const api={lang(x){l=x;$("uq").placeholder=T[l].ph;$("uq").setAttribute("aria-label",T[l].ph);$("unote").textContent=T[l].note;$("ufix").textContent=T[l].fix;if(!$("ulist").hidden&&!$("ufoot").hidden)search()||($("uq").value||render(DOCS,true))}};
+const api={reset(){clearTimeout(timer);$("uq").value="";$("usug").hidden=true;render([],false)},lang(x){l=x;$("unote").textContent=T[l].note;$("ufix").textContent=T[l].fix;if(!$("ulist").hidden&&!$("ufoot").hidden)search()||($("uq").value||render(DOCS,true))}};
 api.lang("en");return api};
