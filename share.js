@@ -29,4 +29,31 @@ navigator.clipboard.writeText(url()).then(()=>{b.innerHTML=t("Link copied","Link
 let vote="";
 sec.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(vote)return;vote=b.dataset.v;b.setAttribute("aria-pressed","true");send(vote,vote);$(".cm").hidden=false;$(".ty").hidden=false});
 $(".snd").onclick=()=>{const w=$("textarea").value.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim();if(w)send(w,vote);$(".cm").hidden=true};
+
+// Ask a urologist. Hidden on the live site until QUESTION_URL is filled in.
+const QUESTION_URL="";
+if(QUESTION_URL||window.ASK_PREVIEW){
+const ask=document.createElement("section");ask.className="fb ask";
+ask.innerHTML=`<style>.ask [hidden]{display:none!important}.ask button:disabled{opacity:.45}.ask h3{margin-bottom:10px}.ask textarea{margin-top:0}.ask label{display:block;margin:12px 0 4px;font-size:15px}.ask select{width:100%;font:16px system-ui,sans-serif;padding:11px;border:1px solid #9DB8A8;border-radius:10px;background:#fff}.ask dialog{border:0;border-radius:16px;padding:22px;width:min(92vw,380px);box-shadow:0 10px 40px rgba(0,0,0,.25)}.ask dialog::backdrop{background:rgba(14,59,43,.55)}.ask input[type=checkbox]{margin-right:8px}</style>
+<h3>${t("Ask a urologist a question","Urologist se sawal poochein")}</h3>
+<textarea rows="3" maxlength="500" class="q" aria-label="Your question"></textarea>
+<small>${t("Your question will be answered and shared publicly. Do not write your name or contact details. This is not a consultation. In an emergency, go to hospital.","Aap ke sawal ka jawab diya jayega aur sab ke liye shaya hoga. Apna naam ya raabta number na likhein. Yeh consultation nahi hai. Emergency mein hospital jayein.")}</small>
+<div class="row"><button type="button" class="sub">${t("Submit question","Sawal bhejein")}</button></div>
+<p class="done" hidden role="status">${t("Thank you. Check back in 48 hours for the answer.","Shukriya. Jawab ke liye 48 ghante baad dobara dekhein.")}</p>
+<dialog><p><b>${t("Two details to help us answer","Jawab ke liye do maloomat")}</b></p>
+<label>${t("Age","Umar")}</label><select class="age"><option value="">-</option><option>18-39</option><option>40-59</option><option>60+</option><option>Under 18</option></select>
+<small class="kid" hidden>${t("Please ask a parent to send this question.","Apne walidain se yeh sawal bhejne ko kahein.")}</small>
+<label>${t("Gender","Jins")}</label><select class="sex"><option value="">-</option><option value="Male">Male / Mard</option><option value="Female">Female / Aurat</option><option value="Not said">Prefer not to say</option></select>
+<label><input type="checkbox" class="ok">${t("I agree this can be published without my name.","Main razi hoon ke yeh mere naam ke baghair shaya ho.")}</label>
+<div class="row"><button type="button" class="go" disabled>${t("Send","Bhejein")}</button><button type="button" class="no">${t("Cancel","Cancel")}</button></div></dialog>`;
+sec.before(ask);
+const a=s=>ask.querySelector(s),box=a("dialog");
+const ready=()=>{const kid=a(".age").value==="Under 18";a(".kid").hidden=!kid;a(".go").disabled=kid||!a(".age").value||!a(".sex").value||!a(".ok").checked};
+box.onchange=ready;
+a(".sub").onclick=()=>{if(a(".q").value.trim().length<10)return a(".q").focus();box.showModal()};
+a(".no").onclick=()=>box.close();
+a(".go").onclick=()=>{const q=a(".q").value.replace(/\S*@\S*/g," ").replace(/\+?\d[\d\s-]{8,}\d/g," ").trim();
+if(QUESTION_URL)fetch(QUESTION_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({question:q,age:a(".age").value,gender:a(".sex").value,page:slug,lang:ur()?"ur":"en"})}).catch(()=>{});
+box.close();a(".q").value="";a(".done").hidden=false};
+}
 })();
