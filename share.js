@@ -1,4 +1,4 @@
-// Share buttons and "Was this helpful?" for guide pages. Added with one script tag.
+// Share buttons, "Ask a urologist" and "Was this helpful?" for guide pages. Added with one script tag.
 (()=>{
 const LOG_URL="https://script.google.com/macros/s/AKfycbwIpQoEBNiU3qS_JTZIbpU-VmgsJ4aNqcI8aqeR2-DIO4fFjdACr4EzbP0cphZSB0MD/exec";
 const author=document.querySelector(".article .author");if(!author)return;
@@ -30,9 +30,12 @@ let vote="";
 sec.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(vote)return;vote=b.dataset.v;b.setAttribute("aria-pressed","true");send(vote,vote);$(".cm").hidden=false;$(".ty").hidden=false});
 $(".snd").onclick=()=>{const w=$("textarea").value.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim();if(w)send(w,vote);$(".cm").hidden=true};
 
-// Ask a urologist. Hidden on the live site until QUESTION_URL is filled in.
+// Ask a urologist. Questions go to a private Google Sheet.
 const QUESTION_URL="https://script.google.com/macros/s/AKfycbw7yo57qHtwIg2LFFBEvBoFW66Cz_nBY2jo5zn_3ldfOLOUzMcfHcZlcJz6oM_AWMTIBA/exec";
 if(QUESTION_URL||window.ASK_PREVIEW){
+// guides written for parents ask for the child's age
+const child=["bedwetting","hypospadias","undescended-testis","vesicoureteric-reflux","childrens-bladder-problems"].includes(slug);
+const ages=child?["0-4","5-11","12-17"]:["18-39","40-59","60+","Under 18"];
 const ask=document.createElement("section");ask.className="fb ask";
 ask.innerHTML=`<style>.ask [hidden]{display:none!important}.ask button:disabled{opacity:.45}.ask h3{margin-bottom:10px}.ask textarea{margin-top:0}.ask label{display:block;margin:12px 0 4px;font-size:15px}.ask select{width:100%;font:16px system-ui,sans-serif;padding:11px;border:1px solid #9DB8A8;border-radius:10px;background:#fff}.ask dialog{border:0;border-radius:16px;padding:22px;width:min(92vw,380px);box-shadow:0 10px 40px rgba(0,0,0,.25)}.ask dialog::backdrop{background:rgba(14,59,43,.55)}.ask input[type=checkbox]{margin-right:8px}</style>
 <h3>${t("Ask a urologist a question","Urologist se sawal poochein")}</h3>
@@ -41,9 +44,10 @@ ask.innerHTML=`<style>.ask [hidden]{display:none!important}.ask button:disabled{
 <div class="row"><button type="button" class="sub">${t("Submit question","Sawal bhejein")}</button></div>
 <p class="done" hidden role="status">${t("Thank you. Check back in 48 hours for the answer.","Shukriya. Jawab ke liye 48 ghante baad dobara dekhein.")}</p>
 <dialog><p><b>${t("Two details to help us answer","Jawab ke liye do maloomat")}</b></p>
-<label>${t("Age","Umar")}</label><select class="age"><option value="">-</option><option>18-39</option><option>40-59</option><option>60+</option><option>Under 18</option></select>
+${child?`<small>${t("A parent or carer should send this question. Do not write your child's name.","Yeh sawal walidain ya sarparast bhejein. Bachay ka naam na likhein.")}</small>`:""}
+<label>${child?t("Child's age","Bachay ki umar"):t("Age","Umar")}</label><select class="age"><option value="">-</option>${ages.map(v=>`<option>${v}</option>`).join("")}</select>
 <small class="kid" hidden>${t("Please ask a parent to send this question.","Apne walidain se yeh sawal bhejne ko kahein.")}</small>
-<label>${t("Gender","Jins")}</label><select class="sex"><option value="">-</option><option value="Male">Male / Mard</option><option value="Female">Female / Aurat</option><option value="Not said">Prefer not to say</option></select>
+<label>${child?t("Child's gender","Bachay ki jins"):t("Gender","Jins")}</label><select class="sex"><option value="">-</option><option value="Male">Male / Mard</option><option value="Female">Female / Aurat</option><option value="Not said">Prefer not to say</option></select>
 <label><input type="checkbox" class="ok">${t("I agree this can be published without my name.","Main razi hoon ke yeh mere naam ke baghair shaya ho.")}</label>
 <div class="row"><button type="button" class="go" disabled>${t("Send","Bhejein")}</button><button type="button" class="no">${t("Cancel","Cancel")}</button></div></dialog>`;
 sec.before(ask);
