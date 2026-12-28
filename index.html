@@ -234,26 +234,27 @@ function near(){
 }
 // urologists: choose the city, then search by name, hospital or area
 let US=null,ucity="";
+const UCITIES=["Karachi","Lahore"];
 function urologists(){
  const sel=$("ucity");
  sel.replaceChildren(new Option(l==="en"?"City":"Shehar",""),...HCITIES.map(c=>new Option(c,c)));
  sel.value=ucity;
- const ready=ucity==="Karachi"&&!!US,other=!!ucity&&ucity!=="Karachi";
+ const ready=UCITIES.includes(ucity)&&!!US,other=!!ucity&&!UCITIES.includes(ucity);
  $("ubox").hidden=!ready;
  $("uq").readOnly=!ready;$("uq").hidden=other;
  $("uq").placeholder=l==="en"?"Name or hospital":"Naam ya hospital";
  $("uq").setAttribute("aria-label",$("uq").placeholder);
- $("usoon").hidden=!ucity||ucity==="Karachi";
+ $("usoon").hidden=!ucity||UCITIES.includes(ucity);
  $("usoon").textContent=l==="en"?"We are still adding urologists in "+ucity+". Please check back soon.":ucity+" ke urologists ki fehrist abhi ban rahi hai.";
- if(US)US.lang(l);
+ if(US){if(ready)US.city(ucity);US.lang(l)}
 }
 async function loadUrologists(){
- if(!window.startUrologists)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="urologists/search.js?v=2";s.onload=ok;s.onerror=no;document.head.append(s)});
- US=US||startUrologists($("ubox"),(found,tapped)=>log("services",$("uq").value||"karachi urologists",found,tapped));
+ if(!window.startUrologists)await new Promise((ok,no)=>{const s=document.createElement("script");s.src="urologists/search.js?v=3";s.onload=ok;s.onerror=no;document.head.append(s)});
+ US=US||startUrologists($("ubox"),(found,tapped)=>log("services",$("uq").value||ucity.toLowerCase()+" urologists",found,tapped));
  urologists();
 }
 $("uq").onclick=()=>{if(ucity)return;$("usoon").textContent=l==="en"?"Choose your city first.":"Pehle apna shehar chunein.";$("usoon").hidden=false};
-$("ucity").onchange=()=>{ucity=$("ucity").value;if(US)US.reset();urologists();if(ucity==="Karachi")loadUrologists();else if(ucity)log("services",ucity+" urologists",0)};
+$("ucity").onchange=()=>{ucity=$("ucity").value;if(US)US.reset();urologists();if(UCITIES.includes(ucity))loadUrologists();else if(ucity)log("services",ucity+" urologists",0)};
 // hospitals: choose the city, then search by area or hospital name
 const HCITIES=["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Hyderabad","Quetta"];
 let HS=null,hsCity="",loading=false,hcity="";
