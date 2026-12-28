@@ -31,7 +31,7 @@ sec.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{if(vote)return;vote=b
 $(".snd").onclick=()=>{const w=$("textarea").value.replace(/\S*@\S*/g," ").replace(/[0-9\u06F0-\u06F9\u0660-\u0669]+/g," ").replace(/\s+/g," ").trim();if(w)send(w,vote);$(".cm").hidden=true};
 
 // Ask a urologist. Hidden on the live site until QUESTION_URL is filled in.
-const QUESTION_URL="";
+const QUESTION_URL="https://script.google.com/macros/s/AKfycbw7yo57qHtwIg2LFFBEvBoFW66Cz_nBY2jo5zn_3ldfOLOUzMcfHcZlcJz6oM_AWMTIBA/exec";
 if(QUESTION_URL||window.ASK_PREVIEW){
 const ask=document.createElement("section");ask.className="fb ask";
 ask.innerHTML=`<style>.ask [hidden]{display:none!important}.ask button:disabled{opacity:.45}.ask h3{margin-bottom:10px}.ask textarea{margin-top:0}.ask label{display:block;margin:12px 0 4px;font-size:15px}.ask select{width:100%;font:16px system-ui,sans-serif;padding:11px;border:1px solid #9DB8A8;border-radius:10px;background:#fff}.ask dialog{border:0;border-radius:16px;padding:22px;width:min(92vw,380px);box-shadow:0 10px 40px rgba(0,0,0,.25)}.ask dialog::backdrop{background:rgba(14,59,43,.55)}.ask input[type=checkbox]{margin-right:8px}</style>
