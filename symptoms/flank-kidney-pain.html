@@ -439,6 +439,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 @media(max-width:359px){.logo,.uplogo{font-size:18px!important}.lang,.uplang{padding-left:8px!important;padding-right:8px!important;font-size:13px!important}}
 .btcl{display:flex;width:max-content;max-width:100%;margin:8px auto;align-items:center;gap:8px}.btcl img{width:40px;height:auto;background:#fff;padding:5px 6px;border-radius:8px}
 .by{display:block;font-size:12px;font-weight:400;line-height:1.3;margin-top:2px;opacity:.9}
+.fig.fit figcaption::after { content: none !important; }
 </style>
 </head>
 <body>
@@ -485,65 +486,69 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
     <section id="what-ur">
       <h2>Yeh alamat kya hai</h2>
       <p>Flank jism ke dono taraf neechli pasliyon aur koolhay ke darmiyan ka hissa hai, jo peeth tak jata hai. Kidney ka dard aam tor par is hissay mein gehraai mein, aik taraf mehsoos hota hai, aur ran ki taraf ya pait ke saamne tak phail sakta hai. Yeh tez, shadeed dard ho sakta hai jo lehron mein aaye, ya halka dard jo tikta rahe. Saath mein matli, ulti, bukhar, peshab mein jalan, ya peshab mein khoon ho sakta hai.</p>
-      <figure class="fig">
-        <div class="fig-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" style="min-width:660px" role="img" aria-labelledby="fl-ur-t fl-ur-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
-  <title id="fl-ur-t">Pehlu ka dard kahan se shuru ho sakta hai, aur dard ke mukhtalif andaaz kya ishara dete hain</title>
-  <desc id="fl-ur-d">Do tasveerein. Baayen taraf peshab ka nizam saamne se: do kidneys, do ureters aur bladder, aur sunehri nuqtay kidney, ureter ke saath aur bladder par jahan dard shuru ho sakta hai. Daayen taraf dard ke teen andaaz: pehlu se ran tak lehron mein aane wala dard pathri ka ishara ho sakta hai, bukhar ke saath halka dard infection ka, aur aik taraf musalsal halka dard rukawat ya kidney ki soojan ka.</desc>
-  <rect width="760" height="470" fill="#F6F9F5"/>
-  <g font-size="19" font-weight="600" fill="#0E3B2B" text-anchor="middle">
-    <text x="190" y="36">Dard kahan se shuru ho sakta hai</text>
-    <text x="570" y="36">Dard ka andaaz</text>
-  </g>
-  <line x1="380" y1="60" x2="380" y2="430" stroke="rgba(20,33,60,0.16)" stroke-width="1"/>
+      <figure class="fig fit">
+        <div class="fig-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1255" style="min-width:0;max-width:480px;margin:auto" role="img" aria-labelledby="fl-ur-t fl-ur-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+<title id="fl-ur-t">Pehlu ka dard kahan se shuru ho sakta hai, aur dard ke mukhtalif andaaz kya ishara dete hain</title>
+  <desc id="fl-ur-d">Do hissay. Oopar peshab ka nizam saamne se: do kidneys, do ureters aur bladder, aur sunehri nuqtay kidney, ureter ke saath aur bladder par jahan dard shuru ho sakta hai. Neeche dard ke teen andaaz: pehlu se ran tak lehron mein aane wala dard pathri ka ishara ho sakta hai, bukhar ke saath halka dard infection ka, aur aik taraf musalsal halka dard rukawat ya kidney ki soojan ka.</desc>
+<rect width="720" height="1255" fill="#F6F9F5"/>
+<text x="360" y="48" font-size="33" font-weight="600" fill="#0E3B2B" text-anchor="middle">Dard kahan se shuru ho sakta hai</text>
+<defs>
+    <path id="fl-ur-kidney" d="M0,-78 C50,-78 62,-40 52,-20 C40,-14 36,-6 36,0 C36,6 40,14 52,20 C62,40 50,78 0,78 C-56,78 -56,-78 0,-78 Z"/>
+  </defs>
 
-  <!-- LEFT: kidneys, ureters, bladder -->
-  <g fill="none" stroke="#0E3B2B" stroke-width="3" stroke-linecap="round">
-    <path d="M150 140 C150 200 160 250 178 310"/>
-    <path d="M230 140 C230 200 220 250 202 310"/>
+  
+
+  <!-- ===== Kidneys (right kidney sits slightly lower) ===== -->
+  <g transform="translate(250,170)">
+    <use href="#fl-ur-kidney" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
+    
   </g>
-  <path d="M130 118 C112 92 122 58 150 62 C170 66 172 92 160 112 C168 120 168 130 160 136 C150 142 138 132 130 118 Z" fill="#E8D3A6" stroke="#0E3B2B" stroke-width="3"/>
-  <path d="M250 118 C268 92 258 58 230 62 C210 66 208 92 220 112 C212 120 212 130 220 136 C230 142 242 132 250 118 Z" fill="#E8D3A6" stroke="#0E3B2B" stroke-width="3"/>
-  <ellipse cx="190" cy="340" rx="34" ry="32" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
-  <g fill="#AD7A2B" stroke="#0E3B2B" stroke-width="2">
-    <circle cx="142" cy="96" r="7"/>
-    <circle cx="158" cy="220" r="6"/>
-    <circle cx="190" cy="345" r="7"/>
-  </g>
-  <g font-size="15" font-weight="600" fill="#0E3B2B">
-    <text x="30" y="82">Kidney</text>
-    <text x="262" y="224">Ureter (bladder tak</text><text x="262" y="243">jaane wali nali)</text>
-    <text x="244" y="350">Bladder</text>
-  </g>
-  <g stroke="#24503F" stroke-width="1.2">
-    <line x1="76" y1="78" x2="125" y2="92"/>
-    <line x1="258" y1="222" x2="168" y2="221"/>
-    <line x1="240" y1="346" x2="200" y2="345"/>
-  </g>
-  <g font-size="16" fill="#24503F" text-anchor="middle">
-    <text x="190" y="408">Saamne se bani hui. Kidneys reerh ki haddi</text><text x="190" y="428">ke dono taraf, oopar hoti hain.</text>
+  <g transform="translate(470,152) scale(-1,1)">
+    <use href="#fl-ur-kidney" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
   </g>
 
-  <!-- RIGHT: pain patterns -->
-  <g stroke="#0E3B2B" stroke-width="2.5" fill="#EFEAD8">
-    <rect x="410" y="74" width="320" height="90" rx="12"/>
-    <rect x="410" y="180" width="320" height="90" rx="12"/>
-    <rect x="410" y="286" width="320" height="90" rx="12"/>
-  </g>
-  <g font-size="15.5" font-weight="600" fill="#0E3B2B">
-    <text x="428" y="100">Lehron mein, pehlu se ran tak</text>
-    <text x="428" y="206">Bukhar ya kapkapi ke saath halka dard</text>
-    <text x="428" y="312">Aik taraf musalsal halka dard</text>
-  </g>
-  <g font-size="14" fill="#24503F">
-    <text x="428" y="122">Aksar aaram nahi milta.</text><text x="428" y="142">Pathri ka ishara ho sakta hai.</text>
-    <text x="428" y="228">Aksar jalan ya bimari ke ehsaas ke saath.</text><text x="428" y="248">Kidney infection ka ishara ho sakta hai.</text>
-    <text x="428" y="334">Hafton tak aata jata reh sakta hai.</text><text x="428" y="354">Rukawat ya soojan ka ishara ho sakta hai.</text>
-  </g>
-  <g font-size="15.5" fill="#24503F" text-anchor="middle">
-    <text x="570" y="410">Bukhar ke saath dard mein usi din madad lein.</text><text x="570" y="430">Andaaz aik ishara hai, tashkhees nahi.</text>
-  </g>
+  <!-- ===== Ureters ===== -->
+  <path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#0E3B2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#0E3B2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  <!-- renal pelvis and calyces -->
+  <g transform="translate(250,170)"><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#0E3B2B" stroke-width="13.6" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/></g><g transform="translate(470,152) scale(-1,1)"><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#0E3B2B" stroke-width="13.6" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/></g><path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/><path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  
+
+  <!-- ===== Bladder, prostate, urethra ===== -->
+  <path d="M300,470 C300,448 330,440 360,440 C390,440 420,448 420,470 C420,510 396,532 360,532 C324,532 300,510 300,470 Z" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
+  
+  <path d="M360,532 L360,592" stroke="#0E3B2B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M360,532 L360,592" stroke="#EBF2EA" stroke-width="2" stroke-linecap="round"/>
+
+  <g fill="#AD7A2B" stroke="#0E3B2B" stroke-width="2.5"><circle cx="232" cy="194" r="13"/><circle cx="431" cy="350" r="12"/><circle cx="360" cy="488" r="13"/></g>
+<g stroke="#24503F" stroke-width="1.5"><line x1="134" y1="170" x2="219" y2="191"/><line x1="494" y1="348" x2="446" y2="350"/><line x1="156" y1="488" x2="345" y2="488"/></g>
+<text x="20" y="172" font-size="30" font-weight="600" fill="#0E3B2B">Kidney</text>
+<text x="502" y="338" font-size="30" font-weight="600" fill="#0E3B2B">Ureter</text>
+<text x="502" y="370" font-size="23" font-weight="400" fill="#0E3B2B">kidney se bladder</text>
+<text x="502" y="399" font-size="23" font-weight="400" fill="#0E3B2B">tak jaane wali nali</text>
+<text x="32" y="498" font-size="30" font-weight="600" fill="#0E3B2B">Bladder</text>
+<text x="360" y="632" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">Saamne se bani hui. Kidneys reerh ki haddi</text>
+<text x="360" y="668" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">ke dono taraf, oopar hoti hain.</text>
+<line x1="30" y1="696" x2="690" y2="696" stroke="#d5e3d6" stroke-width="2"/>
+<text x="360" y="744" font-size="33" font-weight="600" fill="#0E3B2B" text-anchor="middle">Dard ka andaaz</text>
+<rect x="30" y="766" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="807" font-size="30" font-weight="600" fill="#0E3B2B">Lehron mein, pehlu se ran tak</text>
+<text x="52" y="842" font-size="26" font-weight="400" fill="#24503F">Aksar aaram nahi milta.</text>
+<text x="52" y="872" font-size="26" font-weight="400" fill="#24503F">Pathri ka ishara ho sakta hai.</text>
+<rect x="30" y="900" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="941" font-size="30" font-weight="600" fill="#0E3B2B">Bukhar ya kapkapi ke saath halka dard</text>
+<text x="52" y="976" font-size="26" font-weight="400" fill="#24503F">Aksar jalan ya bimari ke ehsaas ke saath.</text>
+<text x="52" y="1006" font-size="26" font-weight="400" fill="#24503F">Kidney infection ka ishara ho sakta hai.</text>
+<rect x="30" y="1034" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="1075" font-size="30" font-weight="600" fill="#0E3B2B">Aik taraf musalsal halka dard</text>
+<text x="52" y="1110" font-size="26" font-weight="400" fill="#24503F">Hafton tak aata jata reh sakta hai.</text>
+<text x="52" y="1140" font-size="26" font-weight="400" fill="#24503F">Rukawat ya soojan ka ishara ho sakta hai.</text>
+<text x="360" y="1200" font-size="27" font-weight="600" fill="#24503F" text-anchor="middle">Bukhar ke saath dard mein usi din madad lein.</text>
+<text x="360" y="1236" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">Andaaz aik ishara hai, tashkhees nahi.</text>
 </svg></div>
-        <figcaption>Aasaan tasveer. Dard kidney, ureter, ya bladder se shuru ho sakta hai. Sunehri nuqtay dikhate hain kahan se. Daayen taraf dard ke teen aam andaaz aur un ke ishare hain.</figcaption>
+        <figcaption>Aasaan tasveer. Dard kidney, ureter, ya bladder se shuru ho sakta hai. Sunehri nuqtay dikhate hain kahan se. Tasveer ke neeche dard ke teen aam andaaz aur un ke ishare hain.</figcaption>
       </figure>
       <p>Is hissay ka har dard kidney se nahi hota, aur kidney ki har bimari dard nahi karti. Kidney ki kuch sanjeeda bimariyan bilkul dard nahi karti, is liye alamat aik ishara hai, tashkhees nahi.</p>
     </section>
@@ -673,65 +678,69 @@ body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
     <section id="what">
       <h2>What this symptom is</h2>
       <p>The flank is the area on either side of the body between the lower ribs and the hip, reaching round to the back. Kidney pain is usually felt deep in this area, on one side, and it can spread towards the groin or the front of the tummy. It may be a sharp, severe pain that comes in waves, or a dull ache that stays. It may come with nausea, vomiting, fever, burning when passing urine, or blood in the urine.</p>
-      <figure class="fig">
-        <div class="fig-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" style="min-width:660px" role="img" aria-labelledby="fl-en-t fl-en-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
-  <title id="fl-en-t">Where flank pain can start, and what different patterns of pain can suggest</title>
-  <desc id="fl-en-d">Two drawings. On the left, the urinary system seen from the front: two kidneys, two ureters and the bladder, with gold dots at the kidney, along the ureter and at the bladder where pain can start. On the right, three pain patterns: pain that comes in waves from the side to the groin can suggest a stone, a dull ache with fever can suggest infection, and a steady dull ache on one side can suggest a blockage or swelling of the kidney.</desc>
-  <rect width="760" height="470" fill="#F6F9F5"/>
-  <g font-size="19" font-weight="600" fill="#0E3B2B" text-anchor="middle">
-    <text x="190" y="36">Where the pain can start</text>
-    <text x="570" y="36">Pattern of pain</text>
-  </g>
-  <line x1="380" y1="60" x2="380" y2="430" stroke="rgba(20,33,60,0.16)" stroke-width="1"/>
+      <figure class="fig fit">
+        <div class="fig-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1255" style="min-width:0;max-width:480px;margin:auto" role="img" aria-labelledby="fl-en-t fl-en-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+<title id="fl-en-t">Where flank pain can start, and what different patterns of pain can suggest</title>
+  <desc id="fl-en-d">Two drawings. At the top, the urinary system seen from the front: two kidneys, two ureters and the bladder, with gold dots at the kidney, along the ureter and at the bladder where pain can start. Below, three pain patterns: pain that comes in waves from the side to the groin can suggest a stone, a dull ache with fever can suggest infection, and a steady dull ache on one side can suggest a blockage or swelling of the kidney.</desc>
+<rect width="720" height="1255" fill="#F6F9F5"/>
+<text x="360" y="48" font-size="33" font-weight="600" fill="#0E3B2B" text-anchor="middle">Where the pain can start</text>
+<defs>
+    <path id="fl-en-kidney" d="M0,-78 C50,-78 62,-40 52,-20 C40,-14 36,-6 36,0 C36,6 40,14 52,20 C62,40 50,78 0,78 C-56,78 -56,-78 0,-78 Z"/>
+  </defs>
 
-  <!-- LEFT: kidneys, ureters, bladder -->
-  <g fill="none" stroke="#0E3B2B" stroke-width="3" stroke-linecap="round">
-    <path d="M150 140 C150 200 160 250 178 310"/>
-    <path d="M230 140 C230 200 220 250 202 310"/>
+  
+
+  <!-- ===== Kidneys (right kidney sits slightly lower) ===== -->
+  <g transform="translate(250,170)">
+    <use href="#fl-en-kidney" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
+    
   </g>
-  <path d="M130 118 C112 92 122 58 150 62 C170 66 172 92 160 112 C168 120 168 130 160 136 C150 142 138 132 130 118 Z" fill="#E8D3A6" stroke="#0E3B2B" stroke-width="3"/>
-  <path d="M250 118 C268 92 258 58 230 62 C210 66 208 92 220 112 C212 120 212 130 220 136 C230 142 242 132 250 118 Z" fill="#E8D3A6" stroke="#0E3B2B" stroke-width="3"/>
-  <ellipse cx="190" cy="340" rx="34" ry="32" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
-  <g fill="#AD7A2B" stroke="#0E3B2B" stroke-width="2">
-    <circle cx="142" cy="96" r="7"/>
-    <circle cx="158" cy="220" r="6"/>
-    <circle cx="190" cy="345" r="7"/>
-  </g>
-  <g font-size="15" font-weight="600" fill="#0E3B2B">
-    <text x="30" y="82">Kidney</text>
-    <text x="262" y="224">Ureter (the tube</text><text x="262" y="243">to the bladder)</text>
-    <text x="244" y="350">Bladder</text>
-  </g>
-  <g stroke="#24503F" stroke-width="1.2">
-    <line x1="76" y1="78" x2="125" y2="92"/>
-    <line x1="258" y1="222" x2="168" y2="221"/>
-    <line x1="240" y1="346" x2="200" y2="345"/>
-  </g>
-  <g font-size="16" fill="#24503F" text-anchor="middle">
-    <text x="190" y="408">Drawn from the front. The kidneys sit</text><text x="190" y="428">high, either side of the spine.</text>
+  <g transform="translate(470,152) scale(-1,1)">
+    <use href="#fl-en-kidney" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
   </g>
 
-  <!-- RIGHT: pain patterns -->
-  <g stroke="#0E3B2B" stroke-width="2.5" fill="#EFEAD8">
-    <rect x="410" y="74" width="320" height="90" rx="12"/>
-    <rect x="410" y="180" width="320" height="90" rx="12"/>
-    <rect x="410" y="286" width="320" height="90" rx="12"/>
-  </g>
-  <g font-size="15.5" font-weight="600" fill="#0E3B2B">
-    <text x="428" y="100">Comes in waves, side to groin</text>
-    <text x="428" y="206">Dull ache with fever or chills</text>
-    <text x="428" y="312">Steady dull ache on one side</text>
-  </g>
-  <g font-size="14" fill="#24503F">
-    <text x="428" y="122">Often cannot get comfortable.</text><text x="428" y="142">Can suggest a stone.</text>
-    <text x="428" y="228">Often with burning or feeling unwell.</text><text x="428" y="248">Can suggest a kidney infection.</text>
-    <text x="428" y="334">May come and go over weeks.</text><text x="428" y="354">Can suggest a blockage or swelling.</text>
-  </g>
-  <g font-size="15.5" fill="#24503F" text-anchor="middle">
-    <text x="570" y="410">Pain with fever needs same-day help.</text><text x="570" y="430">A pattern is a clue, not a diagnosis.</text>
-  </g>
+  <!-- ===== Ureters ===== -->
+  <path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#0E3B2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#0E3B2B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  <!-- renal pelvis and calyces -->
+  <g transform="translate(250,170)"><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#0E3B2B" stroke-width="13.6" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/></g><g transform="translate(470,152) scale(-1,1)"><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#0E3B2B" stroke-width="13.6" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#0E3B2B" stroke-width="11.6" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#0E3B2B" stroke-width="10.6" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#0E3B2B" stroke="#0E3B2B" stroke-width="3.6" stroke-linejoin="round"/><path d="M20,-4 C12,-13 13,-27 3,-35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M18,3 C8,3 0,0 -9,-2" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/><path d="M20,9 C11,15 9,29 -1,36" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/><path d="M4,-34 L-8,-41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M4,-35 L6,-49" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-18,-13" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M-8,-2 L-19,7" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L-12,41" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M0,35 L2,50" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><path d="M11,-13 C24,-19 40,-12 44,3 C46,12 50,17 56,19.5 L52,25 C43,21 36,23 27,21 C15,18 8,10 8,1 C8,-6 9,-10 11,-13 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-8,-41) rotate(210)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(6,-49) rotate(278)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-18,-13) rotate(228)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-19,7) rotate(141)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(-12,41) rotate(154)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/><path d="M-2,-3.5 C2,-4 4,-7.5 7,-7 Q3,0 7,7 C4,7.5 2,4 -2,3.5 Z" transform="translate(2,50) rotate(82)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0" stroke-linejoin="round"/></g><path d="M304,192 C326,222 296,290 288,350 C285,392 300,428 326,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/><path d="M416,174 C394,206 424,290 432,350 C435,392 420,428 394,450" fill="none" stroke="#EBF2EA" stroke-width="3" stroke-linecap="round"/>
+  
+
+  <!-- ===== Bladder, prostate, urethra ===== -->
+  <path d="M300,470 C300,448 330,440 360,440 C390,440 420,448 420,470 C420,510 396,532 360,532 C324,532 300,510 300,470 Z" fill="#EBF2EA" stroke="#0E3B2B" stroke-width="3"/>
+  
+  <path d="M360,532 L360,592" stroke="#0E3B2B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M360,532 L360,592" stroke="#EBF2EA" stroke-width="2" stroke-linecap="round"/>
+
+  <g fill="#AD7A2B" stroke="#0E3B2B" stroke-width="2.5"><circle cx="232" cy="194" r="13"/><circle cx="431" cy="350" r="12"/><circle cx="360" cy="488" r="13"/></g>
+<g stroke="#24503F" stroke-width="1.5"><line x1="134" y1="170" x2="219" y2="191"/><line x1="494" y1="348" x2="446" y2="350"/><line x1="156" y1="488" x2="345" y2="488"/></g>
+<text x="20" y="172" font-size="30" font-weight="600" fill="#0E3B2B">Kidney</text>
+<text x="502" y="338" font-size="30" font-weight="600" fill="#0E3B2B">Ureter</text>
+<text x="502" y="370" font-size="23" font-weight="400" fill="#0E3B2B">tube from kidney</text>
+<text x="502" y="399" font-size="23" font-weight="400" fill="#0E3B2B">to bladder</text>
+<text x="32" y="498" font-size="30" font-weight="600" fill="#0E3B2B">Bladder</text>
+<text x="360" y="632" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">Drawn from the front. The kidneys sit</text>
+<text x="360" y="668" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">high, either side of the spine.</text>
+<line x1="30" y1="696" x2="690" y2="696" stroke="#d5e3d6" stroke-width="2"/>
+<text x="360" y="744" font-size="33" font-weight="600" fill="#0E3B2B" text-anchor="middle">Pattern of pain</text>
+<rect x="30" y="766" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="807" font-size="30" font-weight="600" fill="#0E3B2B">Comes in waves, side to groin</text>
+<text x="52" y="842" font-size="26" font-weight="400" fill="#24503F">Often cannot get comfortable.</text>
+<text x="52" y="872" font-size="26" font-weight="400" fill="#24503F">Can suggest a stone.</text>
+<rect x="30" y="900" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="941" font-size="30" font-weight="600" fill="#0E3B2B">Dull ache with fever or chills</text>
+<text x="52" y="976" font-size="26" font-weight="400" fill="#24503F">Often with burning or feeling unwell.</text>
+<text x="52" y="1006" font-size="26" font-weight="400" fill="#24503F">Can suggest a kidney infection.</text>
+<rect x="30" y="1034" width="660" height="120" rx="14" fill="#fff" stroke="#1F7A4D" stroke-width="2.5"/>
+<text x="52" y="1075" font-size="30" font-weight="600" fill="#0E3B2B">Steady dull ache on one side</text>
+<text x="52" y="1110" font-size="26" font-weight="400" fill="#24503F">May come and go over weeks.</text>
+<text x="52" y="1140" font-size="26" font-weight="400" fill="#24503F">Can suggest a blockage or swelling.</text>
+<text x="360" y="1200" font-size="27" font-weight="600" fill="#24503F" text-anchor="middle">Pain with fever needs same-day help.</text>
+<text x="360" y="1236" font-size="27" font-weight="400" fill="#24503F" text-anchor="middle">A pattern is a clue, not a diagnosis.</text>
 </svg></div>
-        <figcaption>Simplified drawing. Pain can start in the kidney, along the ureter, or in the bladder. Gold dots show where. The right side shows three common patterns and what each can suggest.</figcaption>
+        <figcaption>Simplified drawing. Pain can start in the kidney, along the ureter, or in the bladder. Gold dots show where. Below the drawing are three common patterns and what each can suggest.</figcaption>
       </figure>
       <p>Not every pain in this area is from the kidney, and not every kidney problem causes pain. Some serious kidney conditions cause no pain at all, so the symptom is a clue, not a diagnosis.</p>
     </section>
