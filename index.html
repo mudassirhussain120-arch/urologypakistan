@@ -90,8 +90,9 @@ h2{font-size:17px;margin:22px 0 10px}
 #igzoom{position:fixed;inset:0;margin:auto;z-index:50;width:max-content;height:max-content;max-width:94vw;max-height:94vh;border:0;border-radius:16px;padding:8px;background:#fff;box-shadow:0 12px 50px rgba(0,0,0,.35);text-align:center}
 #igzoom:not([open]){display:none}#igzoom::backdrop{background:rgba(14,59,43,.7)}
 #igzoom img{display:block;width:min(88vw,480px,62vh);height:auto;border-radius:10px}
-#igzoom a,#igzoom button{display:inline-block;margin:8px 6px 0;padding:8px 16px;border-radius:22px;border:1px solid #1F7A4D;background:#fff;color:#1F7A4D;font:600 15px system-ui,sans-serif;text-decoration:none}
-#igzoom.peek{pointer-events:none}#igzoom.peek a,#igzoom.peek button{display:none}
+#igzoom a{display:inline-block;margin:8px 6px 0;padding:8px 16px;border-radius:22px;border:1px solid #1F7A4D;background:#fff;color:#1F7A4D;font:600 15px system-ui,sans-serif;text-decoration:none}
+#igzoom.peek{pointer-events:none}#igzoom.peek a{display:none}
+#igzoom a.g{background:#1F7A4D;color:#fff}
 </style>
 <link rel="stylesheet" href="/hospitals/hospitals.css?v=4">
 <link rel="stylesheet" href="/urologists/urologists.css?v=2">
@@ -134,10 +135,10 @@ h2{font-size:17px;margin:22px 0 10px}
 <h2 id="cih"></h2><div class="cities" id="cities"></div>
 <h2 id="igh">From our Instagram</h2>
 <div class="insta">
-<a href="https://www.instagram.com/p/DhfM3TRDisF/" target="_blank" rel="noopener"><img src="/img/insta/DhfM3TRDisF.jpg" alt="Myth: an enlarged prostate means cancer (Roman Urdu)" width="540" height="675" loading="lazy"></a>
-<a href="https://www.instagram.com/p/DhZ7V1DpOlu/" target="_blank" rel="noopener"><img src="/img/insta/DhZ7V1DpOlu.jpg" alt="Myth: herbal remedies dissolve any stone (Roman Urdu)" width="540" height="675" loading="lazy"></a>
-<a href="https://www.instagram.com/p/DhKak4ql86C/" target="_blank" rel="noopener"><img src="/img/insta/DhKak4ql86C.jpg" alt="Blood in urine that stops still needs checking" width="540" height="675" loading="lazy"></a>
-<a href="https://www.instagram.com/p/DgmfS6DDsRZ/" target="_blank" rel="noopener"><img src="/img/insta/DgmfS6DDsRZ.jpg" alt="Living with a urinary catheter (Roman Urdu)" width="540" height="675" loading="lazy"></a>
+<a data-guide="/conditions/enlarged-prostate.html#roman-urdu" href="https://www.instagram.com/p/DhfM3TRDisF/" target="_blank" rel="noopener"><img src="/img/insta/DhfM3TRDisF.jpg" alt="Myth: an enlarged prostate means cancer (Roman Urdu)" width="540" height="675" loading="lazy"></a>
+<a data-guide="/conditions/kidney-stones.html#roman-urdu" href="https://www.instagram.com/p/DhZ7V1DpOlu/" target="_blank" rel="noopener"><img src="/img/insta/DhZ7V1DpOlu.jpg" alt="Myth: herbal remedies dissolve any stone (Roman Urdu)" width="540" height="675" loading="lazy"></a>
+<a data-guide="/symptoms/blood-in-urine.html" href="https://www.instagram.com/p/DhKak4ql86C/" target="_blank" rel="noopener"><img src="/img/insta/DhKak4ql86C.jpg" alt="Blood in urine that stops still needs checking" width="540" height="675" loading="lazy"></a>
+<a data-guide="/procedures/urinary-catheter.html#roman-urdu" href="https://www.instagram.com/p/DgmfS6DDsRZ/" target="_blank" rel="noopener"><img src="/img/insta/DgmfS6DDsRZ.jpg" alt="Living with a urinary catheter (Roman Urdu)" width="540" height="675" loading="lazy"></a>
 </div>
 <div class="sub"><h2 id="subh"></h2><p id="subp"></p><button type="button" id="subb"></button><p id="subn" aria-live="polite"></p></div>
 <div class="urgent" id="urgent"></div>
@@ -364,17 +365,17 @@ addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 
 draw();
 </script>
-<dialog id="igzoom"><img alt=""><a target="_blank" rel="noopener">Open on Instagram</a><button type="button">Close</button></dialog>
+<dialog id="igzoom"><img alt=""><a class="g">Read full guide</a><a class="i" target="_blank" rel="noopener">Open on Instagram</a></dialog>
 <script>
-(()=>{const z=document.getElementById("igzoom"),img=z.querySelector("img"),go=z.querySelector("a");
-const set=a=>{const s=a.querySelector("img");img.src=s.src;img.alt=s.alt;go.href=a.href};
+(()=>{const z=document.getElementById("igzoom"),img=z.querySelector("img"),go=z.querySelector("a.i"),guide=z.querySelector("a.g");
+const set=a=>{const s=a.querySelector("img");img.src=s.src;img.alt=s.alt;go.href=a.href;guide.href=a.dataset.guide;guide.textContent=document.getElementById("igh").textContent.startsWith("Hamare")?"Poori guide parhein":"Read full guide"};
 const unpeek=()=>{if(z.classList.contains("peek")){z.classList.remove("peek");z.removeAttribute("open")}};
 document.querySelectorAll(".insta a").forEach(a=>{
 a.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;set(a);z.classList.add("peek");z.setAttribute("open","")});
 a.addEventListener("pointerleave",unpeek);
-a.addEventListener("click",e=>{if(matchMedia("(hover:hover)").matches){unpeek();return}e.preventDefault();set(a);z.showModal()})});
+a.addEventListener("click",e=>{e.preventDefault();unpeek();set(a);z.showModal()})});
 addEventListener("scroll",unpeek,{passive:true});
-z.querySelector("button").onclick=()=>z.close();z.onclick=e=>{if(e.target===z)z.close()}})();
+z.onclick=e=>{if(e.target===z)z.close()}})();
 </script>
 <script src="/review.js?v=2"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9579906dc7e84dfcbd8f0b6e41d1e363"}'></script>
